@@ -1,10 +1,10 @@
 class Tarjeta:
-    def __init__(self, titular: str, saldo: int = 0):
+    def __init__(self, titular: str, saldo: float = 0):
         self.titular = titular
         self.saldo = saldo
 
     def pagar(self, cantidad: float):
-        if (self.saldo - cantidad) < 0:
+        if self.saldo < cantidad:
             raise ValueError("Saldo insuficiente, operación cancelada.")
         else:
             self.saldo -= cantidad
@@ -19,9 +19,9 @@ class TarjetaCredito(Tarjeta):
     def __init__(
         self,
         titular: str,
-        limite_credito: int,
-        saldo: int = 0,
-        deuda_acumulada: int = 0,
+        limite_credito: float,
+        saldo: float = 0,
+        deuda_acumulada: float = 0,
     ):
         super().__init__(titular, saldo)
         self.deuda_acumulada = deuda_acumulada

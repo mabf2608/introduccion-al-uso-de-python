@@ -274,7 +274,7 @@ La función permite calcular el valor total de una cantidad de acciones de las c
 - Conversión de importes entre diferentes divisas.
 - Redondeo de resultados a dos decimales.
 
-El examen se encuentra en el archivo `examen_funciones_mabf/practica31.py`.
+El examen se encuentra en el archivo `Funciones/examen_funciones_mabf/practica31.py`.
 
 #### Bloque 2: Programación orientada a objetos 🟡
 
@@ -426,6 +426,8 @@ Implementación de las clases `Tarjeta` y `TarjetaCredito` para gestionar operac
 - Inicialización de atributos propios en clases derivadas.
 - Combinación de parámetros obligatorios y parámetros con valores por defecto.
 - Gestión del saldo, deuda acumulada y límite de crédito.
+- Utilización del tipo `float` para representar cantidades monetarias con decimales.
+- Simplificación de condiciones para comprobar el saldo disponible.
 - Validación de operaciones antes de modificar el estado de los objetos.
 - Lanzamiento de excepciones mediante `raise ValueError`.
 - Conservación del estado de los objetos ante operaciones no permitidas.
@@ -433,6 +435,58 @@ Implementación de las clases `Tarjeta` y `TarjetaCredito` para gestionar operac
 La clase `TarjetaCredito` hereda los métodos de pago e ingreso de `Tarjeta` e incorpora operaciones específicas para posponer pagos y liquidar las deudas acumuladas.
 
 El ejercicio se encuentra en el archivo `Clases/clases1/Tarjeta/Tarjeta.py`.
+
+##### Examen de clases y objetos — Práctica 3.2 ✅
+
+Ejercicio realizado durante la evaluación de los contenidos de programación orientada a objetos de la Unidad 3.
+
+El programa implementa un sistema de gestión de empleados mediante una clase abstracta y diferentes clases derivadas, permitiendo calcular salarios, identificar roles y comparar empleados según su remuneración.
+
+| Clase | Funcionalidad | Estado |
+|:---|:---|:---:|
+| `Empleado` | Clase abstracta que define los atributos y métodos comunes de los empleados | ✅ |
+| `EmpleadoTiempoCompleto` | Cálculo del salario base más un bono fijo | ✅ |
+| `EmpleadoTiempoParcial` | Cálculo del salario según las horas trabajadas y el salario por hora | ✅ |
+| `Gerente` | Cálculo del salario base más las comisiones por empleados a cargo | ✅ |
+
+**Métodos implementados:**
+
+| Método | Funcionalidad |
+|:---|:---|
+| `__init__()` | Inicialización de los atributos comunes y específicos de cada empleado |
+| `calcular_salario()` | Cálculo del salario según el tipo de empleado |
+| `obtener_rol()` | Obtención del rol correspondiente a cada empleado |
+| `__str__()` | Representación textual del empleado, incluyendo identificador, nombre, rol y salario |
+| `__gt__()` | Comparación de empleados según su salario mediante el operador `>` |
+
+**Conceptos evaluados:**
+
+- Creación de clases abstractas mediante `ABC`.
+- Declaración de métodos abstractos mediante `@abstractmethod`.
+- Herencia entre clases.
+- Reutilización de constructores mediante `super().__init__()`.
+- Implementación y sobrescritura de métodos abstractos.
+- Abstracción y polimorfismo.
+- Utilización de atributos heredados y específicos.
+- Constructores con parámetros obligatorios y valores por defecto.
+- Anotaciones de tipos y referencias adelantadas mediante `"Empleado"`.
+- Representación personalizada de objetos mediante `__str__()`.
+- Sobrecarga del operador de comparación `>` mediante `__gt__()`.
+- Invocación de métodos propios desde otros métodos de la clase.
+- Cálculo de salarios mediante diferentes fórmulas matemáticas.
+- Creación de instancias y comprobación de resultados.
+
+El programa utiliza personajes de Pokémon para representar tres tipos de empleados y calcular sus respectivos salarios.
+
+| Empleado | Rol | Salario calculado |
+|:---|:---|---:|
+| Pikachu | Tiempo Completo | 1200 € |
+| Charizard | Tiempo Parcial | 300 € |
+| Bulbasaur | Gerente | 2000 € |
+
+También incluye pruebas adicionales de representación textual y comparación de empleados según su salario.
+
+El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 
 ---
 
@@ -519,6 +573,7 @@ El ejercicio se encuentra en el archivo `Clases/clases1/Tarjeta/Tarjeta.py`.
 - Composición de objetos.
 - Representación mediante `__str__()`.
 - Comparación de objetos mediante `__eq__()`.
+- Sobrecarga del operador `>` mediante `__gt__()`.
 - Validación de datos y gestión de excepciones.
 - Herencia entre clases.
 - Herencia entre clases concretas.
@@ -528,6 +583,9 @@ El ejercicio se encuentra en el archivo `Clases/clases1/Tarjeta/Tarjeta.py`.
 - Métodos abstractos mediante `@abstractmethod`.
 - Implementación y sobrescritura de métodos.
 - Fundamentos de abstracción y polimorfismo.
+- Implementación de diferentes comportamientos según la clase del objeto.
+- Referencias adelantadas en anotaciones de tipos.
+- Invocación de métodos propios desde otros métodos de la clase.
 - Diferencia entre referenciar e invocar métodos.
 - Validación de operaciones antes de modificar el estado de los objetos.
 - Conservación del estado de los objetos ante excepciones.
@@ -581,6 +639,8 @@ optativa-python/
 │   │   │   ├── funcion2.py
 │   │   │   ├── funcion3.py
 │   │   │   └── Actividad 3.1 bis. Ampliación de ejercicios de funciones.pdf
+│   │   ├── examen_funciones_mabf/
+│   │   │   └── practica31.py
 │   │   ├── repaso_examen1.py
 │   │   └── UD3.1. Funciones.pdf
 │   │
@@ -599,10 +659,9 @@ optativa-python/
 │   │   │   ├── Tarjeta/
 │   │   │   │   └── Tarjeta.py
 │   │   │   └── Actividad 3.2. Ejercicios de objetos.pdf
+│   │   ├── examen_clases_mabf/
+│   │   │   └── practica32.py
 │   │   └── UD3.3. Clases y objetos.pdf
-│   │
-│   ├── examen_funciones_mabf/
-│   │   └── practica31.py
 │   │
 │   └── UD3.2. Excepciones.pdf
 │
