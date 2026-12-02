@@ -168,14 +168,14 @@ Introducción a la creación de funciones, parámetros, valores de retorno, gest
 
 #### Progreso de las actividades
 
-**Progreso de los ejercicios publicados hasta la fecha: 9/9 — 100 %**
+**Progreso de los ejercicios publicados hasta la fecha: 10/10 — 100 %**
 
 | Actividad | Contenido | Completados | Estado |
 |:---|:---|:---:|:---:|
 | 3.1 | Ejercicios de funciones | 3/3 | ✅ |
 | 3.1 bis | Ampliación de ejercicios de funciones | 3/3 | ✅ |
-| 3.2 | Ejercicios de objetos | 3/3 | ✅ |
-| **Total** | **Relaciones de ejercicios actuales** | **9/9** | **✅** |
+| 3.2 | Ejercicios de objetos | 4/4 | ✅ |
+| **Total** | **Relaciones de ejercicios actuales** | **10/10** | **✅** |
 
 El seguimiento incluye los ejercicios de las relaciones publicadas hasta la fecha, sin contabilizar los ejemplos, ejercicios adicionales de repaso ni exámenes.
 
@@ -299,7 +299,7 @@ El repositorio contiene ejemplos iniciales de programación orientada a objetos 
 - Validación de operaciones mediante `ValueError`.
 - Representación de objetos mediante `__str__()`.
 
-##### Actividad 3.2: Ejercicios de objetos (3/3) ✅
+##### Actividad 3.2: Ejercicios de objetos (4/4) ✅
 
 Ejercicios de programación orientada a objetos centrados en la creación de clases, relaciones entre objetos, métodos especiales, herencia y abstracción.
 
@@ -308,6 +308,7 @@ Ejercicios de programación orientada a objetos centrados en la creación de cla
 | 01 | Gestión de jarras y transferencia de contenido | `Jarra` | ✅ |
 | 02 | Coordenadas y cálculo de distancias | `Punto`, `Segmento` | ✅ |
 | 03 | Cálculo de superficies y volúmenes de cuerpos geométricos | `CuerpoGeometrico`, `Cubo`, `Cilindro` | ✅ |
+| 04 | Gestión de tarjetas, pagos y deudas acumuladas | `Tarjeta`, `TarjetaCredito` | ✅ |
 
 ###### Ejercicio 1: Jarra ✅
 
@@ -404,6 +405,35 @@ El programa crea un cubo de lado 3 y un cilindro de radio 2 y altura 4, calculan
 
 El ejercicio se encuentra en el archivo `Clases/clases1/CuerpoGeometrico/CuerpoGeometrico.py`.
 
+###### Ejercicio 4: Tarjeta y TarjetaCredito ✅
+
+Implementación de las clases `Tarjeta` y `TarjetaCredito` para gestionar operaciones de pago, ingresos, límites de crédito y liquidación de deudas mediante herencia entre clases.
+
+| Clase | Método | Funcionalidad | Estado |
+|:---|:---|:---|:---:|
+| `Tarjeta` | `__init__()` | Inicialización del titular y saldo | ✅ |
+| `Tarjeta` | `pagar()` | Realización de pagos con comprobación del saldo disponible | ✅ |
+| `Tarjeta` | `recibir_ingreso()` | Incremento del saldo de la tarjeta | ✅ |
+| `TarjetaCredito` | `__init__()` | Inicialización de atributos heredados, deuda y límite de crédito | ✅ |
+| `TarjetaCredito` | `posponer_pago()` | Acumulación de deuda sin superar el límite de crédito | ✅ |
+| `TarjetaCredito` | `pagar_deudas()` | Liquidación de la deuda acumulada si existe saldo suficiente | ✅ |
+
+**Conceptos trabajados:**
+
+- Herencia entre clases concretas.
+- Reutilización del constructor de la clase padre mediante `super().__init__()`.
+- Utilización de atributos y métodos heredados.
+- Inicialización de atributos propios en clases derivadas.
+- Combinación de parámetros obligatorios y parámetros con valores por defecto.
+- Gestión del saldo, deuda acumulada y límite de crédito.
+- Validación de operaciones antes de modificar el estado de los objetos.
+- Lanzamiento de excepciones mediante `raise ValueError`.
+- Conservación del estado de los objetos ante operaciones no permitidas.
+
+La clase `TarjetaCredito` hereda los métodos de pago e ingreso de `Tarjeta` e incorpora operaciones específicas para posponer pagos y liquidar las deudas acumuladas.
+
+El ejercicio se encuentra en el archivo `Clases/clases1/Tarjeta/Tarjeta.py`.
+
 ---
 
 ## 🛠️ Herramientas y tecnologías
@@ -491,11 +521,16 @@ El ejercicio se encuentra en el archivo `Clases/clases1/CuerpoGeometrico/CuerpoG
 - Comparación de objetos mediante `__eq__()`.
 - Validación de datos y gestión de excepciones.
 - Herencia entre clases.
+- Herencia entre clases concretas.
+- Reutilización del constructor de la clase padre mediante `super().__init__()`.
+- Utilización de atributos y métodos heredados.
 - Clases abstractas mediante `ABC`.
 - Métodos abstractos mediante `@abstractmethod`.
 - Implementación y sobrescritura de métodos.
 - Fundamentos de abstracción y polimorfismo.
 - Diferencia entre referenciar e invocar métodos.
+- Validación de operaciones antes de modificar el estado de los objetos.
+- Conservación del estado de los objetos ante excepciones.
 - Separación de clases y programas principales en archivos independientes.
 - Control de ejecución mediante `if __name__ == "__main__":`.
 
@@ -561,6 +596,8 @@ optativa-python/
 │   │   │   │   └── Punto.py
 │   │   │   ├── CuerpoGeometrico/
 │   │   │   │   └── CuerpoGeometrico.py
+│   │   │   ├── Tarjeta/
+│   │   │   │   └── Tarjeta.py
 │   │   │   └── Actividad 3.2. Ejercicios de objetos.pdf
 │   │   └── UD3.3. Clases y objetos.pdf
 │   │
