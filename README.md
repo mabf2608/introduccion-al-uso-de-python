@@ -515,37 +515,73 @@ Introducción al funcionamiento de `pytest` mediante ejemplos básicos de compro
 
 Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, desarrollada previamente en la Unidad 3, para comprobar el funcionamiento de su constructor y todos sus métodos.
 
-**Resultado de las pruebas: 15/15 — 100 % superadas.**
+**Resultado de las pruebas: 20/20 — 100 % superadas.**
 
 | Elemento | Pruebas realizadas | Superadas | Estado |
 |:---|:---:|:---:|:---:|
 | `__init__()` | 4 | 4 | ✅ |
-| `llenar()` | 1 | 1 | ✅ |
-| `vaciar()` | 1 | 1 | ✅ |
-| `servir()` | 5 | 5 | ✅ |
+| `llenar()` | 3 | 3 | ✅ |
+| `vaciar()` | 3 | 3 | ✅ |
+| `servir()` | 6 | 6 | ✅ |
 | `llenar_desde()` | 3 | 3 | ✅ |
 | `__str__()` | 1 | 1 | ✅ |
-| **Total** | **15** | **15** | **✅** |
+| **Total** | **20** | **20** | **✅** |
 
 ##### Casos de prueba implementados
 
 | Nº | Caso de prueba | Tipo | Estado |
 |:---:|:---|:---|:---:|
-| 01 | Capacidad igual a cero | Error | ✅ |
-| 02 | Contenido negativo | Error | ✅ |
-| 03 | Contenido superior a la capacidad | Error | ✅ |
-| 04 | Inicialización con contenido por defecto | Caso feliz | ✅ |
-| 05 | Llenado completo de la jarra | Caso feliz | ✅ |
-| 06 | Vaciado completo de la jarra | Caso feliz | ✅ |
-| 07 | Servir una cantidad superior al contenido | Error | ✅ |
-| 08 | Servir una cantidad negativa | Error | ✅ |
-| 09 | Servir una cantidad válida | Caso feliz | ✅ |
-| 10 | Servir todo el contenido disponible | Caso límite | ✅ |
-| 11 | Servir una cantidad igual a cero | Caso límite | ✅ |
-| 12 | Transferencia de contenido vaciando la jarra de origen | Caso límite | ✅ |
-| 13 | Transferencia de contenido llenando la jarra de destino y conservando el sobrante | Caso feliz | ✅ |
-| 14 | Transferencia desde una jarra vacía | Caso límite | ✅ |
-| 15 | Comprobación de la representación textual mediante `__str__()` | Caso feliz | ✅ |
+| 01 | Inicialización con contenido por defecto | Caso feliz | ✅ |
+| 02 | Capacidad igual a cero | Error | ✅ |
+| 03 | Contenido negativo | Error | ✅ |
+| 04 | Contenido superior a la capacidad | Error | ✅ |
+| 05 | Llenado de una jarra vacía | Caso feliz | ✅ |
+| 06 | Llenado de una jarra completamente llena | Caso límite | ✅ |
+| 07 | Llenado de una jarra parcialmente llena | Caso feliz | ✅ |
+| 08 | Vaciado de una jarra ya vacía | Caso límite | ✅ |
+| 09 | Vaciado de una jarra completamente llena | Caso feliz | ✅ |
+| 10 | Vaciado de una jarra parcialmente llena | Caso feliz | ✅ |
+| 11 | Servir una cantidad superior al contenido | Error | ✅ |
+| 12 | Servir una cantidad negativa | Error | ✅ |
+| 13 | Servir todo el contenido disponible | Caso límite | ✅ |
+| 14 | Servir una cantidad igual a cero | Caso límite | ✅ |
+| 15 | Servir una cantidad válida | Caso feliz | ✅ |
+| 16 | Servir cero litros desde una jarra vacía | Caso límite | ✅ |
+| 17 | Transferencia de contenido vaciando la jarra de origen | Caso límite | ✅ |
+| 18 | Transferencia de contenido llenando la jarra de destino y conservando el sobrante | Caso feliz | ✅ |
+| 19 | Transferencia desde una jarra vacía | Caso límite | ✅ |
+| 20 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
+
+##### Parametrización de pruebas unitarias ✅
+
+Refactorización de la batería de pruebas original mediante el decorador `@pytest.mark.parametrize`, permitiendo ejecutar una misma función de prueba con diferentes conjuntos de argumentos y resultados esperados.
+
+La parametrización permite reducir la duplicación de código, facilitar el mantenimiento de las pruebas y ampliar los casos evaluados sin necesidad de implementar nuevas funciones de prueba.
+
+| Elemento | Casos originales | Casos actuales | Funciones de prueba activas |
+|:---|:---:|:---:|:---:|
+| `__init__()` | 4 | 4 | 2 |
+| `llenar()` | 1 | 3 | 1 |
+| `vaciar()` | 1 | 3 | 1 |
+| `servir()` | 5 | 6 | 2 |
+| `llenar_desde()` | 3 | 3 | 1 |
+| `__str__()` | 1 | 1 | 1 |
+| **Total** | **15** | **20** | **8** |
+
+**Mejoras realizadas:**
+
+- Reducción de 15 a 8 funciones de prueba activas.
+- Ampliación de 15 a 20 casos de prueba.
+- Reducción del 46,7 % en el número de funciones de prueba.
+- Incremento del 33,3 % en el número de casos evaluados.
+- Conservación de todos los casos de prueba originales.
+- Parametrización de casos felices, casos límite y excepciones.
+- Comprobación del tipo de excepción y su mensaje mediante `pytest.raises()` y el parámetro `match`.
+- Combinación de condiciones mediante el operador `and` para utilizar un único `assert` por prueba.
+- Organización de las pruebas siguiendo el patrón AAA (Arrange, Act, Assert): preparar, actuar y comprobar.
+- Separación de los resultados esperados y los resultados reales cuando procede.
+
+Los tests originales se conservan como comentarios dentro del archivo `jarra_test.py`, permitiendo comparar la implementación tradicional con la parametrizada y utilizarlos como material de estudio.
 
 **Correcciones realizadas en la clase `Jarra`:**
 
@@ -558,15 +594,25 @@ Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, des
 
 - Diseño e implementación de baterías de pruebas unitarias.
 - Identificación de casos felices, casos límite y errores.
+- Organización de pruebas mediante el patrón AAA (Arrange, Act, Assert).
 - Comprobación de resultados mediante `assert`.
-- Validación de excepciones mediante `pytest.raises(ValueError)`.
-- Utilización de variables para almacenar resultados esperados.
+- Combinación de condiciones mediante el operador lógico `and`.
+- Validación de excepciones mediante `pytest.raises()`.
+- Comprobación de mensajes de excepción mediante el parámetro `match`.
+- Parametrización de pruebas mediante `@pytest.mark.parametrize`.
+- Definición de conjuntos de parámetros mediante listas de tuplas.
+- Parametrización de casos normales, casos límite y excepciones.
+- Correspondencia entre los parámetros del decorador y los argumentos de las funciones de prueba.
+- Ejecución independiente de cada conjunto de parámetros.
+- Separación de resultados esperados y resultados reales.
 - Creación de instancias independientes para cada prueba.
 - Comprobación del estado de los objetos después de ejecutar métodos.
 - Validación de operaciones entre diferentes instancias de una clase.
 - Comprobación de valores por defecto.
-- Verificación de la representación textual de objetos.
+- Verificación de la representación textual de objetos mediante `str()`.
 - Corrección de errores detectados durante el desarrollo de pruebas.
+- Refactorización de pruebas unitarias.
+- Reducción de código duplicado.
 - Organización de las pruebas según los métodos evaluados.
 
 Las pruebas se encuentran en el archivo `jarra_test.py` y se ejecutan mediante el siguiente comando:
@@ -687,17 +733,26 @@ Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
 - Fundamentos de las pruebas unitarias.
 - Utilización del framework `pytest`.
 - Declaración de funciones de prueba mediante el prefijo `test_`.
+- Organización de pruebas mediante el patrón AAA (Arrange, Act, Assert).
 - Comprobación de resultados mediante `assert`.
+- Combinación de condiciones mediante el operador lógico `and`.
 - Comprobación de excepciones mediante `pytest.raises()`.
+- Comprobación de mensajes de excepción mediante `match`.
 - Utilización de gestores de contexto mediante `with`.
+- Utilización de decoradores para parametrizar pruebas.
+- Parametrización mediante `@pytest.mark.parametrize`.
+- Definición de conjuntos de datos de prueba mediante listas de tuplas.
+- Parametrización de casos felices, casos límite y excepciones.
 - Identificación de casos felices, casos límite y errores.
-- Definición de resultados esperados.
+- Definición de resultados esperados y resultados reales.
 - Independencia entre pruebas unitarias.
 - Comprobación de constructores y métodos de instancia.
 - Validación del estado de los objetos.
 - Comprobación de operaciones entre objetos.
 - Organización de baterías de pruebas.
 - Separación del código funcional y del código de pruebas.
+- Refactorización de pruebas unitarias.
+- Reducción de código duplicado mediante parametrización.
 - Ejecución de pruebas mediante `python -m pytest`.
 - Detección y corrección de errores mediante pruebas unitarias.
 

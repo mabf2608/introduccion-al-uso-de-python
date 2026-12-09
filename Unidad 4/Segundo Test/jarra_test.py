@@ -9,115 +9,202 @@ from Jarra import Jarra
 
 
 # TEST JARRA CONSTRUCTOR
-def test_capacidad_error_menor_o_igual_que_0():
-    with pytest.raises(ValueError):
-        jarra = Jarra(0)  # noqa: F841
+def test_constructor_contenido_por_defecto():
+    # 1. Preparar
+    contenido_esperado = 0
+    # 2. Actuar
+    jarra = Jarra(100)
+    contenido_real = jarra.contenido
+    # 3. Comprobar
+    assert contenido_real == contenido_esperado
 
-def test_contenido_error_menor_que_0():
-    with pytest.raises(ValueError):
-        jarra = Jarra(1, -1)  # noqa: F841
+@pytest.mark.parametrize("capacidad, contenido, excepcion_esperada, mensaje_esperado",[
+    (0, 0, ValueError, "La capacidad tiene que ser superior a 0."),
+    (1, -1, ValueError, "El contenido tiene que ser superior o igual a 0."),
+    (1, 2, ValueError, "El contenido tiene que ser menor o igual a la capacidad.")
+])
 
-def test_contenido_error_superior_capacidad():
-    with pytest.raises(ValueError):
-        jarra = Jarra(1, 2)  # noqa: F841
+def test_constructor_jarra_error(capacidad, contenido, excepcion_esperada, mensaje_esperado):
+    with pytest.raises(excepcion_esperada, match = mensaje_esperado):
+        Jarra(capacidad, contenido)
 
-def test_contenido_por_defecto():
-    jarra = Jarra(1)
-    resultado_esperado = 0
-    assert jarra.contenido == resultado_esperado
+#def test_constructor_capacidad_error_menor_o_igual_que_0():
+#    with pytest.raises(ValueError):
+#        jarra = Jarra(0)
+
+#def test_constructor_contenido_error_menor_que_0():
+#    with pytest.raises(ValueError):
+#        jarra = Jarra(1, -1)
+
+#def test_constructor_contenido_error_superior_capacidad():
+#    with pytest.raises(ValueError):
+#        jarra = Jarra(1, 2)
 
 # TEST MÉTODO LLENAR
-def test_llenar_jarra():
-    capacidad = 800
-    jarra = Jarra(capacidad)
+@pytest.mark.parametrize("capacidad, contenido_inicial, contenido_final",[
+    (800, 0, 800),
+    (800, 800, 800),
+    (800, 400, 800)
+])
+
+def test_llenar_jarra(capacidad, contenido_inicial, contenido_final):
+    jarra = Jarra(capacidad, contenido_inicial)
     jarra.llenar()
-    assert jarra.contenido == jarra.capacidad
+    assert jarra.contenido == contenido_final
+
+#def test_llenar_jarra():
+#    capacidad = 800
+#    contenido_esperado = 800
+#    jarra = Jarra(capacidad)
+#    jarra.llenar()
+#    contenido_real = jarra.contenido
+#    assert contenido_esperado == contenido_real
 
 # TEST MÉTODO VACIAR
-def test_vaciar_jarra():
-    capacidad = 800
-    contenido = 800
-    resultado_esperado = 0
-    jarra = Jarra(capacidad, contenido)
+@pytest.mark.parametrize("capacidad, contenido_inicial, contenido_final",[
+    (800, 0, 0),
+    (800, 800, 0),
+    (800, 400, 0)
+])
+
+def test_vaciar_jarra(capacidad, contenido_inicial, contenido_final):
+    jarra = Jarra(capacidad, contenido_inicial)
     jarra.vaciar()
-    assert jarra.contenido == resultado_esperado
+    assert jarra.contenido == contenido_final
+
+#def test_vaciar_jarra():
+#    capacidad = 800
+#    contenido = 800
+#    contenido_esperado = 0
+#    jarra = Jarra(capacidad, contenido)
+#    jarra.vaciar()
+#    contenido_real = jarra.contenido
+#    assert contenido_esperado == contenido_real
 
 # TEST MÉTODO SERVIR
-def test_servir_error_cantidad_mayor_que_contenido():
-    with pytest.raises(ValueError):
-        capacidad = 800
-        contenido = 700
-        jarra = Jarra(capacidad, contenido)
-        jarra.servir(800)
+@pytest.mark.parametrize("capacidad, contenido, cantidad_servir, excepcion_esperada, mensaje_esperado",[
+    (800, 700, 800, ValueError, "La cantidad a servir no puede ser mayor que el contenido de la jarra ni menor que 0."),
+    (800, 700, -1, ValueError, "La cantidad a servir no puede ser mayor que el contenido de la jarra ni menor que 0."),
+])
 
-def test_servir_error_cantidad_menor_que_0():
-    with pytest.raises(ValueError):
-        capacidad = 800
-        contenido = 700
-        jarra = Jarra(capacidad, contenido)
-        jarra.servir(-1)
-
-def test_servir_correctamente():
-    capacidad = 800
-    contenido = 700
-    resultado_esperado = 300
+def test_servir_jarra_error(capacidad, contenido, cantidad_servir, excepcion_esperada, mensaje_esperado):
     jarra = Jarra(capacidad, contenido)
-    jarra.servir(400)
-    assert jarra.contenido == resultado_esperado
+    with pytest.raises(excepcion_esperada, match = mensaje_esperado):
+        jarra.servir(cantidad_servir)
 
-def test_servir_todo_el_contenido():
-    capacidad = 800
-    contenido = 700
-    resultado_esperado = 0
-    jarra = Jarra(capacidad, contenido)
-    jarra.servir(700)
-    assert jarra.contenido == resultado_esperado
+#def test_servir_error_cantidad_mayor_que_contenido():
+#    capacidad = 800
+#    contenido = 700
+#    jarra = Jarra(capacidad, contenido)
+#    with pytest.raises(ValueError):
+#        jarra.servir(800)
 
-def test_servir_0():
-    capacidad = 800
-    contenido = 700
-    resultado_esperado = 700
+#def test_servir_error_cantidad_menor_que_0():
+#    capacidad = 800
+#    contenido = 700
+#    jarra = Jarra(capacidad, contenido)
+#    with pytest.raises(ValueError):
+#        jarra.servir(-1)
+
+@pytest.mark.parametrize("capacidad, contenido, cantidad_servir, contenido_final", [
+    (800, 700, 700, 0),
+    (800, 700, 0, 700),
+    (800, 700, 400, 300),
+    (800, 0, 0, 0)
+])
+
+def test_servir_parametrizado(capacidad, contenido, cantidad_servir, contenido_final):
     jarra = Jarra(capacidad, contenido)
-    jarra.servir(0)
-    assert jarra.contenido == resultado_esperado
+    jarra.servir(cantidad_servir)
+    assert jarra.contenido == contenido_final
+
+#def test_servir_correctamente():
+#    capacidad = 800
+#    contenido = 700
+#    contenido_esperado = 300
+#    jarra = Jarra(capacidad, contenido)
+#    jarra.servir(400)
+#    contenido_real = jarra.contenido
+#    assert contenido_esperado == contenido_real
+
+#def test_servir_todo_el_contenido():
+#    capacidad = 800
+#    contenido = 700
+#    contenido_esperado = 0
+#    jarra = Jarra(capacidad, contenido)
+#    jarra.servir(700)
+#    contenido_real = jarra.contenido
+#    assert contenido_esperado == contenido_real
+
+#def test_servir_0():
+#    capacidad = 800
+#    contenido = 700
+#    contenido_esperado = 700
+#    jarra = Jarra(capacidad, contenido)
+#    jarra.servir(0)
+#    contenido_real = jarra.contenido
+#    assert contenido_esperado == contenido_real
 
 # TEST MÉTODO LLENAR DESDE
-def test_llenar_desde_vaciar():
-    capacidad1 = 800
-    contenido1 = 700
-    capacidad2 = 700
-    contenido2 = 0
-    jarra1 = Jarra(capacidad1, contenido1)
-    jarra2 = Jarra(capacidad2, contenido2)
-    jarra2.llenar_desde(jarra1)
-    assert jarra2.contenido == contenido1 + contenido2
-    assert jarra1.contenido == 0
+@pytest.mark.parametrize("capacidad1, contenido1, capacidad2, contenido2, contenido_esperado1, contenido_esperado2", [
+    (800, 700, 700, 0, 0, 700),
+    (800, 500, 700, 300, 100, 700),
+    (800, 0, 700, 300, 0, 300)
+])
 
-def test_llenar_desde_llenar():
-    capacidad1 = 800
-    contenido1 = 500
-    capacidad2 = 700
-    contenido2 = 300
+def test_llenar_desde_parametrizado(capacidad1, contenido1, capacidad2, contenido2, contenido_esperado1, contenido_esperado2):
     jarra1 = Jarra(capacidad1, contenido1)
     jarra2 = Jarra(capacidad2, contenido2)
     jarra2.llenar_desde(jarra1)
-    assert jarra2.contenido == jarra2.capacidad
-    assert jarra1.contenido == (contenido1 + contenido2) - capacidad2
+    assert contenido_esperado1 == jarra1.contenido and contenido_esperado2 == jarra2.contenido
 
-def test_llenar_desde_jarra_vacia():
-    capacidad1 = 800
-    contenido1 = 0
-    capacidad2 = 700
-    contenido2 = 300
-    jarra1 = Jarra(capacidad1, contenido1)
-    jarra2 = Jarra(capacidad2, contenido2)
-    jarra2.llenar_desde(jarra1)
-    assert jarra2.contenido == contenido2
-    assert jarra1.contenido == contenido1
+#def test_llenar_desde_vaciar():
+#    capacidad1 = 800
+#    contenido1 = 700
+#    capacidad2 = 700
+#    contenido2 = 0
+#    contenido_esperado1 = 0
+#    contenido_esperado2 = contenido1 + contenido2
+#    jarra1 = Jarra(capacidad1, contenido1)
+#    jarra2 = Jarra(capacidad2, contenido2)
+#    jarra2.llenar_desde(jarra1)
+#    contenido_real1 = jarra1.contenido
+#    contenido_real2 = jarra2.contenido
+#    assert contenido_esperado2 == contenido_real2 and contenido_esperado1 == contenido_real1
+
+#def test_llenar_desde_llenar():
+#    capacidad1 = 800
+#    contenido1 = 500
+#    capacidad2 = 700
+#    contenido2 = 300
+#    contenido_esperado1 = (contenido1 + contenido2) - capacidad2
+#    contenido_esperado2 = capacidad2
+#    jarra1 = Jarra(capacidad1, contenido1)
+#    jarra2 = Jarra(capacidad2, contenido2)
+#    jarra2.llenar_desde(jarra1)
+#    contenido_real1 = jarra1.contenido
+#    contenido_real2 = jarra2.contenido
+#    assert contenido_esperado2 == contenido_real2 and contenido_esperado1 == contenido_real1
+
+#def test_llenar_desde_jarra_vacia():
+#    capacidad1 = 800
+#    contenido1 = 0
+#    capacidad2 = 700
+#    contenido2 = 300
+#    contenido_esperado1 = contenido1
+#    contenido_esperado2 = contenido2
+#    jarra1 = Jarra(capacidad1, contenido1)
+#    jarra2 = Jarra(capacidad2, contenido2)
+#    jarra2.llenar_desde(jarra1)
+#    contenido_real1 = jarra1.contenido
+#    contenido_real2 = jarra2.contenido
+#    assert contenido_esperado2 == contenido_real2 and contenido_esperado1 == contenido_real1
 
 # TEST MÉTODO __str__
 def test_str():
     capacidad = 800
     contenido = 0
     jarra = Jarra(capacidad, contenido)
-    assert jarra.__str__() == f"La Jarra tiene {capacidad} L de capacidad y contiene {contenido} L."
+    resultado_esperado = f"La Jarra tiene {capacidad} L de capacidad y contiene {contenido} L."
+    resultado_real = str(jarra)
+    assert resultado_esperado == resultado_real

@@ -45,6 +45,16 @@ def test_sumatorio_error_tipo_double():
     with pytest.raises(TypeError):
         sumatorio(3.0) # type: ignore
 
+@pytest.mark.parametrize("entrada, salida", [
+    (1,1),
+    (4,10),
+    (10,55),
+    (50,1275)
+])
+
+def test_sumatorio_parametrizado(entrada, salida):
+    assert sumatorio(entrada) == salida
+
 
 # TEST FACTORIAL
 def test_factorial_de_1():
