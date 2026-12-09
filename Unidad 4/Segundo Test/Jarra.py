@@ -6,8 +6,11 @@ class Jarra:
         if contenido < 0:
             raise ValueError("El contenido tiene que ser superior o igual a 0.")
 
+        if contenido > capacidad:
+            raise ValueError("El contenido tiene que ser menor o igual a la capacidad.")
+
         self.capacidad = capacidad
-        self.contenido = min(contenido, capacidad)
+        self.contenido = contenido
 
     def llenar(self):
         self.contenido = self.capacidad

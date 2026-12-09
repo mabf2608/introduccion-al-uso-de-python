@@ -14,7 +14,7 @@
 
 Repositorio dedicado al aprendizaje de **Python**, desarrollado durante el módulo optativo de Python de 2.º de DAM.
 
-Contiene ejercicios prácticos, apuntes, actividades, prácticas de preparación de exámenes y material teórico sobre programación con Python, estructuras de datos, algoritmia, funciones y programación orientada a objetos.
+Contiene ejercicios prácticos, apuntes, actividades, prácticas de preparación de exámenes y material teórico sobre programación con Python, estructuras de datos, algoritmia, funciones, programación orientada a objetos y pruebas unitarias.
 
 El objetivo es recopilar los conocimientos adquiridos durante el curso, organizar las actividades realizadas y llevar un seguimiento del aprendizaje del lenguaje.
 
@@ -38,8 +38,8 @@ El contenido se encuentra dividido en unidades didácticas, siguiendo la estruct
 |:---:|:---|:---:|
 | 01 | Introducción al uso de Python y su entorno | ✅ Completado |
 | 02 | Estructuras básicas, operaciones matemáticas y colecciones | ✅ Completado |
-| 03 | Funciones, excepciones y programación orientada a objetos | 🟡 En progreso |
-
+| 03 | Funciones, excepciones y programación orientada a objetos | ✅ Completado |
+| 04 | Testing y pruebas unitarias | 🟡 En progreso |
 **Leyenda:** ✅ Completado | 🟡 En progreso | ⬜ Pendiente | 📄 Material
 
 ---
@@ -162,7 +162,7 @@ Estos ejercicios trabajan la manipulación de datos estructurados, el filtrado d
 
 ---
 
-### Unidad 3: Funciones, excepciones y programación orientada a objetos 🟡
+### Unidad 3: Funciones, excepciones y programación orientada a objetos ✅
 
 Introducción a la creación de funciones, parámetros, valores de retorno, gestión de excepciones, organización modular del código y programación orientada a objetos.
 
@@ -179,7 +179,7 @@ Introducción a la creación de funciones, parámetros, valores de retorno, gest
 
 El seguimiento incluye los ejercicios de las relaciones publicadas hasta la fecha, sin contabilizar los ejemplos, ejercicios adicionales de repaso ni exámenes.
 
-La unidad permanece en progreso hasta finalizar todos los contenidos previstos.
+La unidad se encuentra completada, incluyendo todas las relaciones de ejercicios y las prácticas de evaluación.
 
 #### Bloque 1: Funciones y excepciones ✅
 
@@ -276,7 +276,7 @@ La función permite calcular el valor total de una cantidad de acciones de las c
 
 El examen se encuentra en el archivo `Funciones/examen_funciones_mabf/practica31.py`.
 
-#### Bloque 2: Programación orientada a objetos 🟡
+#### Bloque 2: Programación orientada a objetos ✅
 
 Introducción a la creación de clases, constructores, atributos, métodos, operaciones entre objetos, herencia y clases abstractas.
 
@@ -490,6 +490,95 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 
 ---
 
+### Unidad 4: Testing y pruebas unitarias 🟡
+
+Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a comprobar el correcto funcionamiento de funciones, clases y métodos, detectar errores y verificar el comportamiento del código ante diferentes situaciones.
+
+#### Ejemplos de pruebas unitarias ✅
+
+Introducción al funcionamiento de `pytest` mediante ejemplos básicos de comprobación de funciones.
+
+| Archivo | Contenido | Estado |
+|:---|:---|:---:|
+| `libreria.py` | Implementación del código utilizado en las pruebas | ✅ |
+| `ejemplo_test.py` | Primeros ejemplos de pruebas unitarias | ✅ |
+
+**Conceptos trabajados:**
+
+- Importación y utilización de `pytest`.
+- Declaración de funciones de prueba mediante el prefijo `test_`.
+- Comprobación de resultados mediante `assert`.
+- Ejecución de pruebas desde la terminal.
+- Separación del código funcional y del código de pruebas.
+
+#### Ejercicio 1: Pruebas unitarias de Jarra ✅
+
+Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, desarrollada previamente en la Unidad 3, para comprobar el funcionamiento de su constructor y todos sus métodos.
+
+**Resultado de las pruebas: 15/15 — 100 % superadas.**
+
+| Elemento | Pruebas realizadas | Superadas | Estado |
+|:---|:---:|:---:|:---:|
+| `__init__()` | 4 | 4 | ✅ |
+| `llenar()` | 1 | 1 | ✅ |
+| `vaciar()` | 1 | 1 | ✅ |
+| `servir()` | 5 | 5 | ✅ |
+| `llenar_desde()` | 3 | 3 | ✅ |
+| `__str__()` | 1 | 1 | ✅ |
+| **Total** | **15** | **15** | **✅** |
+
+##### Casos de prueba implementados
+
+| Nº | Caso de prueba | Tipo | Estado |
+|:---:|:---|:---|:---:|
+| 01 | Capacidad igual a cero | Error | ✅ |
+| 02 | Contenido negativo | Error | ✅ |
+| 03 | Contenido superior a la capacidad | Error | ✅ |
+| 04 | Inicialización con contenido por defecto | Caso feliz | ✅ |
+| 05 | Llenado completo de la jarra | Caso feliz | ✅ |
+| 06 | Vaciado completo de la jarra | Caso feliz | ✅ |
+| 07 | Servir una cantidad superior al contenido | Error | ✅ |
+| 08 | Servir una cantidad negativa | Error | ✅ |
+| 09 | Servir una cantidad válida | Caso feliz | ✅ |
+| 10 | Servir todo el contenido disponible | Caso límite | ✅ |
+| 11 | Servir una cantidad igual a cero | Caso límite | ✅ |
+| 12 | Transferencia de contenido vaciando la jarra de origen | Caso límite | ✅ |
+| 13 | Transferencia de contenido llenando la jarra de destino y conservando el sobrante | Caso feliz | ✅ |
+| 14 | Transferencia desde una jarra vacía | Caso límite | ✅ |
+| 15 | Comprobación de la representación textual mediante `__str__()` | Caso feliz | ✅ |
+
+**Correcciones realizadas en la clase `Jarra`:**
+
+- Incorporación de una validación para impedir que el contenido inicial supere la capacidad.
+- Lanzamiento de `ValueError` cuando el contenido supera la capacidad.
+- Eliminación del uso redundante de `min()` en el constructor.
+- Asignación directa del contenido una vez realizadas las validaciones.
+
+**Conceptos trabajados:**
+
+- Diseño e implementación de baterías de pruebas unitarias.
+- Identificación de casos felices, casos límite y errores.
+- Comprobación de resultados mediante `assert`.
+- Validación de excepciones mediante `pytest.raises(ValueError)`.
+- Utilización de variables para almacenar resultados esperados.
+- Creación de instancias independientes para cada prueba.
+- Comprobación del estado de los objetos después de ejecutar métodos.
+- Validación de operaciones entre diferentes instancias de una clase.
+- Comprobación de valores por defecto.
+- Verificación de la representación textual de objetos.
+- Corrección de errores detectados durante el desarrollo de pruebas.
+- Organización de las pruebas según los métodos evaluados.
+
+Las pruebas se encuentran en el archivo `jarra_test.py` y se ejecutan mediante el siguiente comando:
+
+```bash
+python -m pytest
+```
+
+Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
+
+---
+
 ## 🛠️ Herramientas y tecnologías
 
 | Herramienta | Utilización |
@@ -498,6 +587,7 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 | **Visual Studio Code** | Edición, ejecución y depuración de scripts |
 | **venv** | Creación y gestión de entornos virtuales |
 | **pip** | Instalación y administración de paquetes |
+| **pytest** | Desarrollo y ejecución de pruebas unitarias |
 | **Git** | Control de versiones |
 | **GitHub** | Almacenamiento y seguimiento del repositorio |
 
@@ -560,7 +650,7 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 - Normalización de cadenas mediante `upper()` y `lower()`.
 - Redondeo mediante `round()` y `math.ceil()`.
 
-### Python — Programación orientada a objetos 🟡
+### Python — Programación orientada a objetos ✅
 
 - Declaración de clases y creación de objetos.
 - Constructores mediante `__init__()`.
@@ -591,6 +681,25 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 - Conservación del estado de los objetos ante excepciones.
 - Separación de clases y programas principales en archivos independientes.
 - Control de ejecución mediante `if __name__ == "__main__":`.
+
+### Python — Testing y pruebas unitarias 🟡
+
+- Fundamentos de las pruebas unitarias.
+- Utilización del framework `pytest`.
+- Declaración de funciones de prueba mediante el prefijo `test_`.
+- Comprobación de resultados mediante `assert`.
+- Comprobación de excepciones mediante `pytest.raises()`.
+- Utilización de gestores de contexto mediante `with`.
+- Identificación de casos felices, casos límite y errores.
+- Definición de resultados esperados.
+- Independencia entre pruebas unitarias.
+- Comprobación de constructores y métodos de instancia.
+- Validación del estado de los objetos.
+- Comprobación de operaciones entre objetos.
+- Organización de baterías de pruebas.
+- Separación del código funcional y del código de pruebas.
+- Ejecución de pruebas mediante `python -m pytest`.
+- Detección y corrección de errores mediante pruebas unitarias.
 
 ---
 
@@ -665,6 +774,14 @@ optativa-python/
 │   │
 │   └── UD3.2. Excepciones.pdf
 │
+├── Unidad 4/
+│   ├── Ejemplos/
+│   │   ├── libreria.py
+│   │   └── ejemplo_test.py
+│   └── Jarra/
+│       ├── Jarra.py
+│       └── jarra_test.py
+│
 ├── .gitignore
 └── README.md
 ```
@@ -685,6 +802,7 @@ El repositorio contiene scripts `.py`, material teórico, ejercicios de preparac
 - [Biblioteca math](https://docs.python.org/3/library/math.html)
 - [Clases abstractas mediante abc](https://docs.python.org/3/library/abc.html)
 - [Errores y excepciones](https://docs.python.org/3/tutorial/errors.html)
+- [Documentación oficial de pytest](https://docs.pytest.org/)
 
 ---
 
