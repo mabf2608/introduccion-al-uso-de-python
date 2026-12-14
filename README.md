@@ -494,6 +494,18 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 
 Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a comprobar el correcto funcionamiento de funciones, clases y métodos, detectar errores y verificar el comportamiento del código ante diferentes situaciones.
 
+#### Progreso de las pruebas unitarias
+
+| Ejercicio | Casos de prueba | Funciones activas | Funciones parametrizadas | Estado |
+|:---|:---:|:---:|:---:|:---:|
+| Jarra | 22 | 8 | 6 | ✅ |
+| convertir_acciones | 8 | 2 | 2 | ✅ |
+| **Total** | **30** | **10** | **8** | **✅** |
+
+El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados, sin incluir los ejemplos introductorios de `pytest`.
+
+La unidad permanece en progreso hasta completar todos los contenidos previstos.
+
 #### Ejemplos de pruebas unitarias ✅
 
 Introducción al funcionamiento de `pytest` mediante ejemplos básicos de comprobación de funciones.
@@ -515,7 +527,7 @@ Introducción al funcionamiento de `pytest` mediante ejemplos básicos de compro
 
 Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, desarrollada previamente en la Unidad 3, para comprobar el funcionamiento de su constructor y todos sus métodos.
 
-**Resultado de las pruebas: 20/20 — 100 % superadas.**
+**Resultado de las pruebas: 22/22 — 100 % superadas.**
 
 | Elemento | Pruebas realizadas | Superadas | Estado |
 |:---|:---:|:---:|:---:|
@@ -523,9 +535,9 @@ Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, des
 | `llenar()` | 3 | 3 | ✅ |
 | `vaciar()` | 3 | 3 | ✅ |
 | `servir()` | 6 | 6 | ✅ |
-| `llenar_desde()` | 3 | 3 | ✅ |
+| `llenar_desde()` | 5 | 5 | ✅ |
 | `__str__()` | 1 | 1 | ✅ |
-| **Total** | **20** | **20** | **✅** |
+| **Total** | **22** | **22** | **✅** |
 
 ##### Casos de prueba implementados
 
@@ -550,7 +562,9 @@ Implementación de una batería de pruebas unitarias sobre la clase `Jarra`, des
 | 17 | Transferencia de contenido vaciando la jarra de origen | Caso límite | ✅ |
 | 18 | Transferencia de contenido llenando la jarra de destino y conservando el sobrante | Caso feliz | ✅ |
 | 19 | Transferencia desde una jarra vacía | Caso límite | ✅ |
-| 20 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
+| 20 | Transferencia hacia una jarra completamente llena | Caso límite | ✅ |
+| 21 | Transferencia que llena exactamente la jarra de destino y vacía la de origen | Caso límite | ✅ |
+| 22 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
 
 ##### Parametrización de pruebas unitarias ✅
 
@@ -564,22 +578,24 @@ La parametrización permite reducir la duplicación de código, facilitar el man
 | `llenar()` | 1 | 3 | 1 |
 | `vaciar()` | 1 | 3 | 1 |
 | `servir()` | 5 | 6 | 2 |
-| `llenar_desde()` | 3 | 3 | 1 |
+| `llenar_desde()` | 3 | 5 | 1 |
 | `__str__()` | 1 | 1 | 1 |
-| **Total** | **15** | **20** | **8** |
+| **Total** | **15** | **22** | **8** |
 
 **Mejoras realizadas:**
 
 - Reducción de 15 a 8 funciones de prueba activas.
-- Ampliación de 15 a 20 casos de prueba.
+- Ampliación de 15 a 22 casos de prueba.
 - Reducción del 46,7 % en el número de funciones de prueba.
-- Incremento del 33,3 % en el número de casos evaluados.
+- Incremento del 46,7 % en el número de casos evaluados.
 - Conservación de todos los casos de prueba originales.
 - Parametrización de casos felices, casos límite y excepciones.
 - Comprobación del tipo de excepción y su mensaje mediante `pytest.raises()` y el parámetro `match`.
 - Combinación de condiciones mediante el operador `and` para utilizar un único `assert` por prueba.
 - Organización de las pruebas siguiendo el patrón AAA (Arrange, Act, Assert): preparar, actuar y comprobar.
 - Separación de los resultados esperados y los resultados reales cuando procede.
+- Ampliación de los casos límite relacionados con la transferencia de contenido entre jarras.
+- Mejora del formato, la organización y la legibilidad del código.
 
 Los tests originales se conservan como comentarios dentro del archivo `jarra_test.py`, permitiendo comparar la implementación tradicional con la parametrizada y utilizarlos como material de estudio.
 
@@ -622,6 +638,93 @@ python -m pytest
 ```
 
 Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
+
+#### Ejercicio 2: Pruebas unitarias de convertir_acciones ✅
+
+Implementación de una batería de pruebas unitarias sobre la función `convertir_acciones()`, desarrollada originalmente durante el examen de funciones de la Unidad 3.
+
+La función permite calcular el valor total de una cantidad de acciones de las compañías NVIDIA, Sony y BMW, convirtiendo el importe a euros, dólares o libras mediante los factores de conversión establecidos en el ejercicio.
+
+##### Archivos del ejercicio
+
+| Archivo | Contenido | Estado |
+|:---|:---|:---:|
+| `convertir_acciones.py` | Implementación de la función de conversión de acciones | ✅ |
+| `convertir_acciones_test.py` | Batería de pruebas unitarias parametrizadas | ✅ |
+
+##### Validaciones implementadas
+
+- Comprobación de compañías válidas: `NVDA`, `SONY` y `BMW`.
+- Comprobación de unidades monetarias válidas: `euro`, `dolar` y `libra`.
+- Validación de cantidades de acciones superiores a cero.
+- Normalización de compañías mediante `upper()`.
+- Normalización de unidades monetarias mediante `lower()`.
+- Redondeo del resultado a dos decimales mediante `round()`.
+
+##### Resultado de las pruebas
+
+**Resultado de las pruebas: 8/8 — 100 % superadas.**
+
+| Tipo de prueba | Casos implementados | Estado |
+|:---|:---:|:---:|
+| Casos felices y casos límite | 5 | ✅ |
+| Comprobación de excepciones | 3 | ✅ |
+| **Total** | **8** | **✅** |
+
+##### Casos de prueba válidos
+
+| Nº | Compañía | Cantidad | Moneda | Resultado esperado | Estado |
+|:---:|:---|:---:|:---|---:|:---:|
+| 01 | NVIDIA | 10 | Euro | 1562,00 | ✅ |
+| 02 | Sony | 5 | Dólar | 132,88 | ✅ |
+| 03 | BMW | 20 | Libra | 964,79 | ✅ |
+| 04 | Sony | 1 | Libra | 20,05 | ✅ |
+| 05 | NVIDIA | 1000 | Libra | 129646,00 | ✅ |
+
+Las pruebas también comprueban la normalización de cadenas mediante diferentes combinaciones de mayúsculas y minúsculas.
+
+##### Casos de prueba de excepciones
+
+| Nº | Caso de prueba | Excepción esperada | Estado |
+|:---:|:---|:---|:---:|
+| 01 | Compañía no válida (`MERCEDES`) | `ValueError` | ✅ |
+| 02 | Unidad monetaria no válida (`pesetas`) | `ValueError` | ✅ |
+| 03 | Cantidad de acciones igual a cero | `ValueError` | ✅ |
+
+Todas las pruebas de excepciones comprueban tanto el tipo de excepción como su mensaje mediante `pytest.raises()` y el parámetro `match`.
+
+##### Parametrización de las pruebas
+
+| Función de prueba | Casos evaluados | Estado |
+|:---|:---:|:---:|
+| `test_convertir_acciones_errores()` | 3 | ✅ |
+| `test_convertir_acciones_validos()` | 5 | ✅ |
+| **Total** | **8** | **✅** |
+
+La batería de pruebas se encuentra organizada en dos funciones parametrizadas mediante `@pytest.mark.parametrize`, diferenciando los casos válidos de aquellos que deben provocar una excepción.
+
+**Conceptos trabajados:**
+
+- Reutilización de funciones desarrolladas en unidades anteriores.
+- Diseño de pruebas unitarias sobre funciones independientes.
+- Parametrización de argumentos y resultados esperados.
+- Parametrización de excepciones y mensajes de error.
+- Validación de parámetros de entrada.
+- Comprobación de operaciones matemáticas.
+- Comprobación de conversiones entre diferentes divisas.
+- Validación de la normalización de cadenas.
+- Comprobación del redondeo de resultados.
+- Identificación de casos felices, casos límite y errores.
+- Reducción de código duplicado mediante parametrización.
+- Separación del código funcional y del código de pruebas.
+
+Los archivos se encuentran en la carpeta `Unidad 4/Tercer Test/`.
+
+Las pruebas se ejecutan mediante:
+
+```bash
+python -m pytest
+```
 
 ---
 
@@ -755,6 +858,12 @@ Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
 - Reducción de código duplicado mediante parametrización.
 - Ejecución de pruebas mediante `python -m pytest`.
 - Detección y corrección de errores mediante pruebas unitarias.
+- Reutilización de funciones y clases de unidades anteriores para la implementación de pruebas unitarias.
+- Comprobación de funciones de cálculo y conversión de divisas.
+- Validación de la normalización de cadenas mediante pruebas parametrizadas.
+- Comprobación de resultados numéricos y redondeo de valores.
+- Ampliación progresiva de baterías de pruebas mediante nuevos casos límite.
+- Seguimiento del número de casos evaluados y funciones parametrizadas.
 
 ---
 
@@ -830,15 +939,16 @@ optativa-python/
 │   └── UD3.2. Excepciones.pdf
 │
 ├── Unidad 4/
-│   ├── Ejemplos/
+│   ├── Primer Test/
 │   │   ├── libreria.py
 │   │   └── ejemplo_test.py
-│   └── Jarra/
-│       ├── Jarra.py
-│       └── jarra_test.py
+│   ├── Segundo Test/
+│   │   ├── Jarra.py
+│   │   └── jarra_test.py
+│   └── Tercer Test/
+│       ├── convertir_acciones.py
+│       └── convertir_acciones_test.py
 │
-├── .gitignore
-└── README.md
 ```
 
 El repositorio contiene scripts `.py`, material teórico, ejercicios de preparación de exámenes, pruebas de evaluación y documentos correspondientes a las actividades de cada unidad.
