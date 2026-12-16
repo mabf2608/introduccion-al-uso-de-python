@@ -500,8 +500,9 @@ Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a 
 | Ejercicio | Casos de prueba | Funciones activas | Funciones parametrizadas | Estado |
 |:---|:---:|:---:|:---:|:---:|
 | Jarra | 22 | 8 | 6 | ✅ |
-| convertir_acciones | 8 | 2 | 2 | ✅ |
-| **Total** | **30** | **10** | **8** | **✅** |
+| convertir_acciones | 14 | 2 | 2 | ✅ |
+| CuentaBancaria | 21 | 8 | 6 | ✅ |
+| **Total** | **57** | **18** | **14** | **✅** |
 
 El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados, sin incluir los ejemplos introductorios de `pytest`.
 
@@ -658,19 +659,26 @@ La función permite calcular el valor total de una cantidad de acciones de las c
 - Comprobación de compañías válidas: `NVDA`, `SONY` y `BMW`.
 - Comprobación de unidades monetarias válidas: `euro`, `dolar` y `libra`.
 - Validación de cantidades de acciones superiores a cero.
+- Comprobación de los tipos de datos mediante `isinstance()`.
+- Validación de compañías y unidades monetarias de tipo `str`.
+- Validación de cantidades de acciones de tipo `int`, excluyendo valores booleanos.
+- Lanzamiento de `TypeError` cuando los argumentos tienen tipos incorrectos.
+- Lanzamiento de `ValueError` cuando los argumentos tienen valores no permitidos.
+- Validación de tipos antes de realizar comparaciones y operaciones sobre los argumentos.
 - Normalización de compañías mediante `upper()`.
 - Normalización de unidades monetarias mediante `lower()`.
 - Redondeo del resultado a dos decimales mediante `round()`.
 
 ##### Resultado de las pruebas
 
-**Resultado de las pruebas: 8/8 — 100 % superadas.**
+**Resultado de las pruebas: 14/14 — 100 % superadas.**
 
 | Tipo de prueba | Casos implementados | Estado |
 |:---|:---:|:---:|
 | Casos felices y casos límite | 5 | ✅ |
-| Comprobación de excepciones | 3 | ✅ |
-| **Total** | **8** | **✅** |
+| Comprobación de excepciones `ValueError` | 4 | ✅ |
+| Comprobación de excepciones `TypeError` | 5 | ✅ |
+| **Total** | **14** | **✅** |
 
 ##### Casos de prueba válidos
 
@@ -691,6 +699,12 @@ Las pruebas también comprueban la normalización de cadenas mediante diferentes
 | 01 | Compañía no válida (`MERCEDES`) | `ValueError` | ✅ |
 | 02 | Unidad monetaria no válida (`pesetas`) | `ValueError` | ✅ |
 | 03 | Cantidad de acciones igual a cero | `ValueError` | ✅ |
+| 04 | Compañía de tipo entero | `TypeError` | ✅ |
+| 05 | Cantidad de acciones de tipo cadena | `TypeError` | ✅ |
+| 06 | Unidad monetaria de tipo entero | `TypeError` | ✅ |
+| 07 | Cantidad de acciones negativa | `ValueError` | ✅ |
+| 08 | Cantidad de acciones de tipo decimal | `TypeError` | ✅ |
+| 09 | Cantidad de acciones de tipo booleano | `TypeError` | ✅ |
 
 Todas las pruebas de excepciones comprueban tanto el tipo de excepción como su mensaje mediante `pytest.raises()` y el parámetro `match`.
 
@@ -698,11 +712,21 @@ Todas las pruebas de excepciones comprueban tanto el tipo de excepción como su 
 
 | Función de prueba | Casos evaluados | Estado |
 |:---|:---:|:---:|
-| `test_convertir_acciones_errores()` | 3 | ✅ |
+| `test_convertir_acciones_errores()` | 9 | ✅ |
 | `test_convertir_acciones_validos()` | 5 | ✅ |
-| **Total** | **8** | **✅** |
+| **Total** | **14** | **✅** |
 
 La batería de pruebas se encuentra organizada en dos funciones parametrizadas mediante `@pytest.mark.parametrize`, diferenciando los casos válidos de aquellos que deben provocar una excepción.
+
+**Mejoras realizadas:**
+
+- Ampliación de 8 a 14 casos de prueba.
+- Incremento del 75 % en el número de casos evaluados.
+- Incorporación de validaciones explícitas de tipos de datos.
+- Diferenciación entre excepciones `TypeError` y `ValueError`.
+- Adaptación de los casos originales a las nuevas restricciones de la función.
+- Comprobación independiente de argumentos incorrectos.
+- Conservación de las dos funciones de prueba parametrizadas.
 
 **Conceptos trabajados:**
 
@@ -711,6 +735,11 @@ La batería de pruebas se encuentra organizada en dos funciones parametrizadas m
 - Parametrización de argumentos y resultados esperados.
 - Parametrización de excepciones y mensajes de error.
 - Validación de parámetros de entrada.
+- Comprobación de tipos mediante `isinstance()`.
+- Diferenciación entre `TypeError` y `ValueError`.
+- Diferencia entre las anotaciones de tipos y la validación de tipos durante la ejecución.
+- Relación entre los tipos `bool` e `int`.
+- Orden correcto de las validaciones.
 - Comprobación de operaciones matemáticas.
 - Comprobación de conversiones entre diferentes divisas.
 - Validación de la normalización de cadenas.
@@ -718,6 +747,7 @@ La batería de pruebas se encuentra organizada en dos funciones parametrizadas m
 - Identificación de casos felices, casos límite y errores.
 - Reducción de código duplicado mediante parametrización.
 - Separación del código funcional y del código de pruebas.
+- Adaptación de pruebas unitarias tras modificar el comportamiento de una función.
 
 Los archivos se encuentran en la carpeta `Unidad 4/Tercer Test/`.
 
@@ -726,6 +756,117 @@ Las pruebas se ejecutan mediante:
 ```bash
 python -m pytest
 ```
+
+#### Ejercicio 3: Pruebas unitarias de CuentaBancaria ✅
+
+Implementación de una batería de pruebas unitarias sobre la clase `CuentaBancaria`, desarrollada previamente como ejemplo de programación orientada a objetos en la Unidad 3.
+
+La clase permite gestionar el titular y el saldo de una cuenta bancaria, realizar depósitos y retiradas de dinero, validar las operaciones y representar textualmente el estado de la cuenta.
+
+##### Archivos del ejercicio
+
+| Archivo | Contenido | Estado |
+|:---|:---|:---:|
+| `CuentaBancaria.py` | Implementación de la clase y validación de operaciones | ✅ |
+| `cuenta_bancaria_test.py` | Batería de pruebas unitarias parametrizadas e independientes | ✅ |
+
+##### Validaciones y modificaciones implementadas
+
+- Validación del titular mediante el tipo `str`.
+- Utilización de cantidades y saldos de tipo `float`.
+- Inicialización del saldo por defecto a `0.0`.
+- Validación explícita de tipos mediante `isinstance()`.
+- Lanzamiento de `TypeError` ante tipos de datos incorrectos.
+- Lanzamiento de `ValueError` ante cantidades y saldos negativos.
+- Comprobación de saldo suficiente antes de realizar retiradas.
+- Validación de argumentos antes de modificar el estado de la cuenta.
+- Representación textual de los atributos mediante `__str__()`.
+
+##### Resultado de las pruebas
+
+**Resultado de las pruebas: 21/21 — 100 % superadas.**
+
+| Elemento | Casos válidos y límite | Excepciones | Total | Estado |
+|:---|:---:|:---:|:---:|:---:|
+| `__init__()` | 3 | 4 | 7 | ✅ |
+| `depositar()` | 3 | 3 | 6 | ✅ |
+| `retirar()` | 3 | 4 | 7 | ✅ |
+| `__str__()` | 1 | 0 | 1 | ✅ |
+| **Total** | **10** | **11** | **21** | **✅** |
+
+##### Casos de prueba implementados
+
+| Nº | Caso de prueba | Tipo | Estado |
+|:---:|:---|:---|:---:|
+| 01 | Inicialización con saldo de tipo entero | Error | ✅ |
+| 02 | Inicialización con saldo de tipo booleano | Error | ✅ |
+| 03 | Inicialización con titular de tipo entero | Error | ✅ |
+| 04 | Inicialización con saldo negativo | Error | ✅ |
+| 05 | Depósito de una cantidad de tipo entero | Error | ✅ |
+| 06 | Depósito de una cantidad de tipo booleano | Error | ✅ |
+| 07 | Depósito de una cantidad negativa | Error | ✅ |
+| 08 | Retirada de una cantidad de tipo entero | Error | ✅ |
+| 09 | Retirada de una cantidad de tipo booleano | Error | ✅ |
+| 10 | Retirada de una cantidad negativa | Error | ✅ |
+| 11 | Retirada de una cantidad superior al saldo | Error | ✅ |
+| 12 | Inicialización con saldo positivo | Caso feliz | ✅ |
+| 13 | Inicialización con saldo igual a cero | Caso límite | ✅ |
+| 14 | Inicialización con saldo por defecto | Caso feliz | ✅ |
+| 15 | Depósito sobre una cuenta con saldo positivo | Caso feliz | ✅ |
+| 16 | Depósito sobre una cuenta con saldo cero | Caso límite | ✅ |
+| 17 | Depósito de una cantidad igual a cero | Caso límite | ✅ |
+| 18 | Retirada de una cantidad inferior al saldo | Caso feliz | ✅ |
+| 19 | Retirada de todo el saldo disponible | Caso límite | ✅ |
+| 20 | Retirada de una cantidad igual a cero | Caso límite | ✅ |
+| 21 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
+
+##### Parametrización de las pruebas
+
+| Función de prueba | Casos evaluados | Parametrizada | Estado |
+|:---|:---:|:---:|:---:|
+| `test_constructor_errores()` | 4 | Sí | ✅ |
+| `test_depositar_errores()` | 3 | Sí | ✅ |
+| `test_retirar_errores()` | 4 | Sí | ✅ |
+| `test_constructor_validos()` | 2 | Sí | ✅ |
+| `test_constructor_saldo_por_defecto()` | 1 | No | ✅ |
+| `test_depositar_validos()` | 3 | Sí | ✅ |
+| `test_retirar_validos()` | 3 | Sí | ✅ |
+| `test_str()` | 1 | No | ✅ |
+| **Total** | **21** | **6 de 8** | **✅** |
+
+La batería se encuentra organizada en ocho funciones de prueba, de las cuales seis utilizan el decorador `@pytest.mark.parametrize` y dos comprueban comportamientos concretos de manera independiente.
+
+Las pruebas de excepciones verifican el tipo de error y su mensaje mediante `pytest.raises()` y el parámetro `match`.
+
+**Conceptos trabajados:**
+
+- Reutilización y adaptación de clases desarrolladas en unidades anteriores.
+- Validación de tipos mediante `isinstance()`.
+- Diferenciación entre excepciones `TypeError` y `ValueError`.
+- Utilización de tipos `str`, `int`, `float` y `bool`.
+- Comprobación de parámetros opcionales y valores por defecto.
+- Diferencia entre omitir un argumento y proporcionar explícitamente `None`.
+- Comprobación de constructores mediante pruebas parametrizadas e independientes.
+- Organización de pruebas siguiendo el patrón AAA (Arrange, Act, Assert).
+- Parametrización de casos felices, casos límite y excepciones.
+- Comprobación de mensajes de excepción mediante `match`.
+- Creación de instancias independientes para cada prueba.
+- Comprobación de atributos después de ejecutar métodos.
+- Validación de operaciones de depósito y retirada.
+- Comprobación de la conservación del titular después de realizar operaciones.
+- Utilización de un único `assert` mediante el operador lógico `and`.
+- Representación textual de objetos mediante `str()`.
+- Separación del código funcional y del código de pruebas.
+
+Los archivos se encuentran en la carpeta `Unidad 4/Cuarto Test/`.
+
+Las pruebas se ejecutan mediante:
+
+```bash
+python -m pytest
+```
+
+Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
 
 ---
 
@@ -865,6 +1006,18 @@ python -m pytest
 - Comprobación de resultados numéricos y redondeo de valores.
 - Ampliación progresiva de baterías de pruebas mediante nuevos casos límite.
 - Seguimiento del número de casos evaluados y funciones parametrizadas.
+- Validación explícita de tipos mediante `isinstance()`.
+- Diferenciación entre excepciones `TypeError` y `ValueError`.
+- Diferencia entre anotaciones de tipos y validación durante la ejecución.
+- Relación entre los tipos `bool` e `int`.
+- Orden de las validaciones antes de realizar operaciones.
+- Adaptación de pruebas unitarias tras modificar el comportamiento del código.
+- Comprobación independiente de argumentos incorrectos.
+- Comprobación de parámetros opcionales y valores por defecto.
+- Diferencia entre omitir un argumento y proporcionar explícitamente `None`.
+- Combinación de pruebas parametrizadas y pruebas independientes.
+- Comprobación de operaciones de depósito y retirada de dinero.
+- Comprobación de la conservación de atributos después de ejecutar métodos.
 
 ---
 
@@ -990,6 +1143,9 @@ python-gs/
 │   ├── Tercer Test/
 │   │   ├── convertir_acciones.py
 │   │   └── convertir_acciones_test.py
+│   ├── Cuarto Test/
+│   │   ├── CuentaBancaria.py
+│   │   └── cuenta_bancaria_test.py
 │   └── UD 4.1. Tests unitarios con la librería pytest.pdf
 │
 ├── .gitignore

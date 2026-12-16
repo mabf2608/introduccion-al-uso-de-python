@@ -12,28 +12,62 @@ from convertir_acciones import convertir_acciones
     [
         (
             "MERCEDES",
-            1.56,
+            1,
             "euro",
             ValueError,
             "Las compañías válidas son NVDA, SONY y BMW.",
         ),
         (
             "BMW",
-            2.56,
+            2,
             "pesetas",
             ValueError,
             "Las unidades válidas son euro, dolar y libra.",
         ),
         (
             "NVDA",
-            0.0,
+            0,
             "dolar",
             ValueError,
             "La cantidad de acciones que intentes convertir no puede ser menor o igual que 0.",
         ),
+        (1, 10, "euro", TypeError, "La compania debe ser una str."),
+        (
+            "NVDA",
+            "hola",
+            "euro",
+            TypeError,
+            "La cantidad de acciones que pases como parámetro debe ser un int.",
+        ),
+        ("NVDA", 
+            10,
+            1,
+            TypeError,
+            "La unidad de la moneda debe ser una str."
+        ),
+        (
+            "NVDA",
+            -1,
+            "euro",
+            ValueError,
+            "La cantidad de acciones que intentes convertir no puede ser menor o igual que 0.",
+        ),
+        (
+            "NVDA",
+            1.5,
+            "euro",
+            TypeError,
+            "La cantidad de acciones que pases como parámetro debe ser un int.",
+        ),
+        (
+            "NVDA",
+            True,
+            "euro",
+            TypeError,
+            "La cantidad de acciones que pases como parámetro debe ser un int.",
+        ),
     ],
 )
-
 def test_convertir_acciones_errores(
     compania, cantidad, unidad, excepcion_esperada, mensaje_esperado
 ):
