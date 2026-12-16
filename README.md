@@ -501,10 +501,13 @@ Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a 
 |:---|:---:|:---:|:---:|:---:|
 | Jarra | 22 | 8 | 6 | ✅ |
 | convertir_acciones | 14 | 2 | 2 | ✅ |
-| CuentaBancaria | 21 | 8 | 6 | ✅ |
-| **Total** | **57** | **18** | **14** | **✅** |
+| CuentaBancaria | 18 | 8 | 6 | ✅ |
+| Tarjeta y TarjetaCredito | 0 | 0 | 0 | 🟡 |
+| **Total** | **54** | **18** | **14** | **🟡** |
 
 El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados, sin incluir los ejemplos introductorios de `pytest`.
+
+Actualmente se han completado tres ejercicios de pruebas unitarias y se encuentra en preparación un cuarto ejercicio sobre las clases `Tarjeta` y `TarjetaCredito`.
 
 La unidad permanece en progreso hasta completar todos los contenidos previstos.
 
@@ -695,7 +698,7 @@ Las pruebas también comprueban la normalización de cadenas mediante diferentes
 ##### Casos de prueba de excepciones
 
 | Nº | Caso de prueba | Excepción esperada | Estado |
-|:---:|:---|:---|:---:|
+|:---:|:---|:---:|:---:|
 | 01 | Compañía no válida (`MERCEDES`) | `ValueError` | ✅ |
 | 02 | Unidad monetaria no válida (`pesetas`) | `ValueError` | ✅ |
 | 03 | Cantidad de acciones igual a cero | `ValueError` | ✅ |
@@ -768,7 +771,7 @@ La clase permite gestionar el titular y el saldo de una cuenta bancaria, realiza
 | Archivo | Contenido | Estado |
 |:---|:---|:---:|
 | `CuentaBancaria.py` | Implementación de la clase y validación de operaciones | ✅ |
-| `cuenta_bancaria_test.py` | Batería de pruebas unitarias parametrizadas e independientes | ✅ |
+| `cuenta_bancaria_test.py` | Batería de pruebas unitarias parametrizadas, independientes y con fixtures | ✅ |
 
 ##### Validaciones y modificaciones implementadas
 
@@ -784,59 +787,93 @@ La clase permite gestionar el titular y el saldo de una cuenta bancaria, realiza
 
 ##### Resultado de las pruebas
 
-**Resultado de las pruebas: 21/21 — 100 % superadas.**
+**Casos de prueba implementados: 18.**
 
 | Elemento | Casos válidos y límite | Excepciones | Total | Estado |
 |:---|:---:|:---:|:---:|:---:|
-| `__init__()` | 3 | 4 | 7 | ✅ |
-| `depositar()` | 3 | 3 | 6 | ✅ |
-| `retirar()` | 3 | 4 | 7 | ✅ |
+| `__init__()` | 3 | 3 | 6 | ✅ |
+| `depositar()` | 3 | 2 | 5 | ✅ |
+| `retirar()` | 3 | 3 | 6 | ✅ |
 | `__str__()` | 1 | 0 | 1 | ✅ |
-| **Total** | **10** | **11** | **21** | **✅** |
+| **Total** | **10** | **8** | **18** | **✅** |
 
 ##### Casos de prueba implementados
 
 | Nº | Caso de prueba | Tipo | Estado |
 |:---:|:---|:---|:---:|
 | 01 | Inicialización con saldo de tipo entero | Error | ✅ |
-| 02 | Inicialización con saldo de tipo booleano | Error | ✅ |
-| 03 | Inicialización con titular de tipo entero | Error | ✅ |
-| 04 | Inicialización con saldo negativo | Error | ✅ |
-| 05 | Depósito de una cantidad de tipo entero | Error | ✅ |
-| 06 | Depósito de una cantidad de tipo booleano | Error | ✅ |
-| 07 | Depósito de una cantidad negativa | Error | ✅ |
-| 08 | Retirada de una cantidad de tipo entero | Error | ✅ |
-| 09 | Retirada de una cantidad de tipo booleano | Error | ✅ |
-| 10 | Retirada de una cantidad negativa | Error | ✅ |
-| 11 | Retirada de una cantidad superior al saldo | Error | ✅ |
-| 12 | Inicialización con saldo positivo | Caso feliz | ✅ |
-| 13 | Inicialización con saldo igual a cero | Caso límite | ✅ |
-| 14 | Inicialización con saldo por defecto | Caso feliz | ✅ |
-| 15 | Depósito sobre una cuenta con saldo positivo | Caso feliz | ✅ |
-| 16 | Depósito sobre una cuenta con saldo cero | Caso límite | ✅ |
-| 17 | Depósito de una cantidad igual a cero | Caso límite | ✅ |
-| 18 | Retirada de una cantidad inferior al saldo | Caso feliz | ✅ |
-| 19 | Retirada de todo el saldo disponible | Caso límite | ✅ |
-| 20 | Retirada de una cantidad igual a cero | Caso límite | ✅ |
-| 21 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
+| 02 | Inicialización con titular de tipo entero | Error | ✅ |
+| 03 | Inicialización con saldo negativo | Error | ✅ |
+| 04 | Depósito de una cantidad de tipo entero | Error | ✅ |
+| 05 | Depósito de una cantidad negativa | Error | ✅ |
+| 06 | Retirada de una cantidad de tipo entero | Error | ✅ |
+| 07 | Retirada de una cantidad negativa | Error | ✅ |
+| 08 | Retirada de una cantidad superior al saldo | Error | ✅ |
+| 09 | Inicialización con saldo positivo | Caso feliz | ✅ |
+| 10 | Inicialización con saldo igual a cero | Caso límite | ✅ |
+| 11 | Inicialización con saldo por defecto | Caso feliz | ✅ |
+| 12 | Depósito sobre una cuenta con saldo positivo | Caso feliz | ✅ |
+| 13 | Depósito sobre una cuenta con saldo cero | Caso límite | ✅ |
+| 14 | Depósito de una cantidad igual a cero | Caso límite | ✅ |
+| 15 | Retirada de una cantidad inferior al saldo | Caso feliz | ✅ |
+| 16 | Retirada de todo el saldo disponible | Caso límite | ✅ |
+| 17 | Retirada de una cantidad igual a cero | Caso límite | ✅ |
+| 18 | Comprobación de la representación textual mediante `str()` | Caso feliz | ✅ |
 
 ##### Parametrización de las pruebas
 
 | Función de prueba | Casos evaluados | Parametrizada | Estado |
 |:---|:---:|:---:|:---:|
-| `test_constructor_errores()` | 4 | Sí | ✅ |
-| `test_depositar_errores()` | 3 | Sí | ✅ |
-| `test_retirar_errores()` | 4 | Sí | ✅ |
+| `test_constructor_errores()` | 3 | Sí | ✅ |
+| `test_depositar_errores()` | 2 | Sí | ✅ |
+| `test_retirar_errores()` | 3 | Sí | ✅ |
 | `test_constructor_validos()` | 2 | Sí | ✅ |
 | `test_constructor_saldo_por_defecto()` | 1 | No | ✅ |
 | `test_depositar_validos()` | 3 | Sí | ✅ |
 | `test_retirar_validos()` | 3 | Sí | ✅ |
 | `test_str()` | 1 | No | ✅ |
-| **Total** | **21** | **6 de 8** | **✅** |
+| **Total** | **18** | **6 de 8** | **✅** |
 
 La batería se encuentra organizada en ocho funciones de prueba, de las cuales seis utilizan el decorador `@pytest.mark.parametrize` y dos comprueban comportamientos concretos de manera independiente.
 
 Las pruebas de excepciones verifican el tipo de error y su mensaje mediante `pytest.raises()` y el parámetro `match`.
+
+##### Utilización de fixtures
+
+Introducción a las fixtures de `pytest` como mecanismo para preparar y reutilizar recursos necesarios durante la ejecución de las pruebas unitarias.
+
+Se ha implementado la fixture `cuenta_con_saldo_250_50()`, que proporciona una instancia de `CuentaBancaria` con un saldo inicial de 250.50.
+
+| Fixture | Funcionalidad | Estado |
+|:---|:---|:---:|
+| `cuenta_con_saldo_250_50()` | Creación de una cuenta bancaria con un titular y saldo inicial establecidos | ✅ |
+
+La fixture se utiliza en las siguientes funciones de prueba:
+
+| Función de prueba | Utilización | Casos evaluados |
+|:---|:---|:---:|
+| `test_depositar_errores()` | Comprobación de errores durante los depósitos | 2 |
+| `test_retirar_errores()` | Comprobación de errores durante las retiradas | 3 |
+| **Total** | | **5** |
+
+La fixture se recibe como parámetro de las funciones de prueba, mientras que los argumentos, excepciones y mensajes esperados se proporcionan mediante `@pytest.mark.parametrize`.
+
+Cada caso de prueba recibe una instancia independiente de la cuenta, evitando compartir modificaciones del estado entre pruebas.
+
+**Mejoras realizadas:**
+
+- Incorporación de fixtures mediante `@pytest.fixture`.
+- Combinación de fixtures y pruebas parametrizadas.
+- Reutilización de la preparación de objetos.
+- Reducción de código duplicado.
+- Eliminación de la creación repetida de cuentas con el mismo saldo inicial.
+- Simplificación de las comprobaciones para centrarlas en el comportamiento evaluado.
+- Eliminación de tres casos adicionales de comprobación de booleanos.
+- Reducción de 21 a 18 casos de prueba.
+- Conservación de las ocho funciones de prueba.
+- Conservación de las seis funciones parametrizadas.
+- Mantenimiento de las validaciones de tipos y valores.
+- Eliminación de comprobaciones redundantes de tipos en la clase.
 
 **Conceptos trabajados:**
 
@@ -850,12 +887,15 @@ Las pruebas de excepciones verifican el tipo de error y su mensaje mediante `pyt
 - Organización de pruebas siguiendo el patrón AAA (Arrange, Act, Assert).
 - Parametrización de casos felices, casos límite y excepciones.
 - Comprobación de mensajes de excepción mediante `match`.
+- Creación de fixtures mediante `@pytest.fixture`.
+- Recepción de fixtures como parámetros de las funciones de prueba.
+- Combinación de fixtures y parametrización.
 - Creación de instancias independientes para cada prueba.
-- Comprobación de atributos después de ejecutar métodos.
+- Reutilización de la preparación de objetos.
+- Comprobación del saldo después de ejecutar métodos.
 - Validación de operaciones de depósito y retirada.
-- Comprobación de la conservación del titular después de realizar operaciones.
-- Utilización de un único `assert` mediante el operador lógico `and`.
 - Representación textual de objetos mediante `str()`.
+- Reducción de código duplicado y datos fijos dentro de las funciones de prueba.
 - Separación del código funcional y del código de pruebas.
 
 Los archivos se encuentran en la carpeta `Unidad 4/Cuarto Test/`.
@@ -866,7 +906,63 @@ Las pruebas se ejecutan mediante:
 python -m pytest
 ```
 
-Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
+#### Ejercicio 4: Pruebas unitarias de Tarjeta y TarjetaCredito 🟡
+
+Reutilización de las clases `Tarjeta` y `TarjetaCredito`, desarrolladas originalmente durante la Unidad 3, para preparar una nueva batería de pruebas unitarias orientada a reforzar los conceptos de herencia, validación de tipos, gestión de excepciones, parametrización y fixtures.
+
+La implementación permite gestionar el titular y saldo de tarjetas, realizar pagos e ingresos, posponer pagos mediante crédito y liquidar deudas acumuladas.
+
+##### Archivos del ejercicio
+
+| Archivo | Contenido | Estado |
+|:---|:---|:---:|
+| `Tarjeta.py` | Implementación actualizada de Tarjeta y TarjetaCredito | ✅ |
+| Batería de pruebas unitarias | Pruebas de constructores y métodos de ambas clases | ⬜ |
+
+##### Validaciones implementadas
+
+| Clase | Método | Validaciones | Estado |
+|:---|:---|:---|:---:|
+| `Tarjeta` | `__init__()` | Titular de tipo `str`, saldo de tipo `float` y saldo no negativo | ✅ |
+| `Tarjeta` | `pagar()` | Cantidad de tipo `float`, cantidad no negativa y saldo suficiente | ✅ |
+| `Tarjeta` | `recibir_ingreso()` | Cantidad de tipo `float` y cantidad no negativa | ✅ |
+| `TarjetaCredito` | `__init__()` | Validación de atributos heredados, deuda inicial y límite de crédito | ✅ |
+| `TarjetaCredito` | `posponer_pago()` | Cantidad de tipo `float`, cantidad no negativa y límite de crédito disponible | ✅ |
+| `TarjetaCredito` | `pagar_deudas()` | Comprobación de saldo suficiente para liquidar la deuda acumulada | ✅ |
+
+##### Modificaciones realizadas
+
+- Reutilización de las clases desarrolladas en la Unidad 3.
+- Conservación de las implementaciones originales de la actividad.
+- Incorporación de validaciones explícitas mediante `isinstance()`.
+- Lanzamiento de `TypeError` ante tipos de datos incorrectos.
+- Lanzamiento de `ValueError` ante valores no permitidos.
+- Inicialización del saldo y la deuda acumulada mediante `0.0`.
+- Validación de cantidades no negativas.
+- Comprobación de límites de crédito no negativos.
+- Comprobación de deudas acumuladas no negativas.
+- Validación de la deuda inicial respecto al límite de crédito.
+- Reutilización de las validaciones de la clase padre mediante `super().__init__()`.
+- Adaptación de los mensajes de excepción a las diferentes operaciones.
+- Preparación de las clases para el desarrollo de pruebas unitarias.
+
+##### Progreso del ejercicio
+
+| Tarea | Estado |
+|:---|:---:|
+| Reutilización de las clases originales | ✅ |
+| Actualización de validaciones de Tarjeta | ✅ |
+| Actualización de validaciones de TarjetaCredito | ✅ |
+| Gestión de excepciones `TypeError` y `ValueError` | ✅ |
+| Implementación de pruebas unitarias de Tarjeta | ⬜ |
+| Implementación de pruebas unitarias de TarjetaCredito | ⬜ |
+| Parametrización de casos felices, casos límite y excepciones | ⬜ |
+| Utilización de fixtures | ⬜ |
+| Ejecución y comprobación de las pruebas | ⬜ |
+
+La implementación de las clases se encuentra en el archivo `Unidad 4/Quinto Test/Tarjeta.py`.
+
+La batería de pruebas unitarias queda pendiente de desarrollo como ejercicio de preparación para el examen de testing.
 
 ---
 
@@ -1017,7 +1113,16 @@ Todas las pruebas implementadas han sido ejecutadas y superadas correctamente.
 - Diferencia entre omitir un argumento y proporcionar explícitamente `None`.
 - Combinación de pruebas parametrizadas y pruebas independientes.
 - Comprobación de operaciones de depósito y retirada de dinero.
-- Comprobación de la conservación de atributos después de ejecutar métodos.
+- Comprobación del estado y los atributos después de ejecutar métodos.
+- Creación de fixtures mediante `@pytest.fixture`.
+- Reutilización de objetos en diferentes funciones de prueba mediante fixtures.
+- Recepción de fixtures como parámetros de las funciones de prueba.
+- Combinación de fixtures con `@pytest.mark.parametrize`.
+- Preparación independiente de objetos para cada caso de prueba.
+- Reducción de datos fijos o hardcoding dentro de las funciones de prueba.
+- Centralización de la preparación de objetos mediante fixtures.
+- Simplificación de las comprobaciones según el comportamiento evaluado.
+- Preparación de clases con herencia para el desarrollo de pruebas unitarias.
 
 ---
 
@@ -1146,6 +1251,8 @@ python-gs/
 │   ├── Cuarto Test/
 │   │   ├── CuentaBancaria.py
 │   │   └── cuenta_bancaria_test.py
+│   ├── Quinto Test/
+│   │   └── Tarjeta.py
 │   └── UD 4.1. Tests unitarios con la librería pytest.pdf
 │
 ├── .gitignore
