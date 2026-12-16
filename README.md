@@ -40,6 +40,7 @@ El contenido se encuentra dividido en unidades didácticas, siguiendo la estruct
 | 02 | Estructuras básicas, operaciones matemáticas y colecciones | ✅ Completado |
 | 03 | Funciones, excepciones y programación orientada a objetos | ✅ Completado |
 | 04 | Testing y pruebas unitarias | 🟡 En progreso |
+
 **Leyenda:** ✅ Completado | 🟡 En progreso | ⬜ Pendiente | 📄 Material
 
 ---
@@ -870,37 +871,78 @@ python -m pytest
 ## 📂 Estructura del repositorio
 
 ```text
-optativa-python/
+python-gs/
 ├── Unidad 1/
 │   ├── actividades_py/
 │   │   ├── actividad0/
+│   │   │   └── datos.py
 │   │   ├── actividad1/
+│   │   │   └── Actividad_ Entornos virtuales y Pip - Miguel Ángel Bonilla Fernández.pdf
 │   │   ├── actividad2/
+│   │   │   ├── dependencias.txt
+│   │   │   ├── practica1.py
+│   │   │   └── Introducción al uso de Python  Práctica 1 - Miguel Ángel Bonilla Fernández.pdf
 │   │   └── actividad3/
-│   └── Documentación de la unidad
+│   │       └── Introducción al uso de Python  Práctica 2 - Miguel Ángel Bonilla Fernández.pdf
+│   ├── UD1. Introducción al uso de Python y su entorno.pdf
+│   └── UD1. Introducción al uso de Python y su entorno (Parte 2).pdf
 │
 ├── Unidad 2/
 │   ├── estructuras_basicas/
 │   │   ├── ejercicio1.py
-│   │   ├── ...
-│   │   └── ejercicio10.py
+│   │   ├── ejercicio2.py
+│   │   ├── ejercicio3.py
+│   │   ├── ejercicio4.py
+│   │   ├── ejercicio5.py
+│   │   ├── ejercicio6.py
+│   │   ├── ejercicio7.py
+│   │   ├── ejercicio8.py
+│   │   ├── ejercicio9.py
+│   │   ├── ejercicio10.py
+│   │   └── UD2.1. Ejercicios de estructuras básicas.pdf
 │   ├── operaciones_matematicas/
 │   │   ├── ejercicio1.py
-│   │   ├── ...
-│   │   └── ejercicio5.py
+│   │   ├── ejercicio2.py
+│   │   ├── ejercicio3.py
+│   │   ├── ejercicio4.py
+│   │   ├── ejercicio5.py
+│   │   └── Actividad 2.2. Ejercicios de operaciones matemáticas.pdf
 │   ├── listas1/
 │   │   ├── anexo1.py
 │   │   ├── anexo2.py
-│   │   └── datos.py
+│   │   ├── datos.py
+│   │   └── Actividad 2.3. Ejercicios de listas.pdf
 │   ├── listas2/
 │   │   ├── anexo1/
-│   │   └── anexo2/
+│   │   │   ├── datos.py
+│   │   │   ├── jugadores.py
+│   │   │   ├── main.py
+│   │   │   └── Actividad 2.4. Ejercicios de comprensión de listas.pdf
+│   │   ├── anexo2/
+│   │   │   ├── datos.py
+│   │   │   ├── series.py
+│   │   │   ├── main.py
+│   │   │   └── Actividad 2.5. Ejercicios de ampliación de comprensión de listas.pdf
+│   │   └── UD2.2. Comprensión de listas.pdf
 │   ├── practica_antes_examen/
 │   │   ├── estructuras de control/
+│   │   │   ├── ejercicio1.py
+│   │   │   ├── ejercicio2.py
+│   │   │   ├── ejercicio3.py
+│   │   │   ├── ejercicio4.py
+│   │   │   ├── ejercicio5.py
+│   │   │   └── ejercicio6.py
 │   │   └── listas/
+│   │       ├── datos.py
+│   │       └── ejercicio1.py
 │   ├── examen_u2.1_mabf/
+│   │   ├── datos.py
+│   │   ├── dragon_ball.py
+│   │   └── main.py
 │   ├── examen_u2.2_mabf/
-│   └── Documentación de la unidad
+│   │   ├── datos.py
+│   │   └── titanes.py
+│   └── UD2.1. Estructuras básicas del lenguaje.pdf
 │
 ├── Unidad 3/
 │   ├── Funciones/
@@ -945,13 +987,16 @@ optativa-python/
 │   ├── Segundo Test/
 │   │   ├── Jarra.py
 │   │   └── jarra_test.py
-│   └── Tercer Test/
-│       ├── convertir_acciones.py
-│       └── convertir_acciones_test.py
+│   ├── Tercer Test/
+│   │   ├── convertir_acciones.py
+│   │   └── convertir_acciones_test.py
+│   └── UD 4.1. Tests unitarios con la librería pytest.pdf
 │
+├── .gitignore
+└── README.md
 ```
 
-El repositorio contiene scripts `.py`, material teórico, ejercicios de preparación de exámenes, pruebas de evaluación y documentos correspondientes a las actividades de cada unidad.
+El repositorio contiene scripts `.py`, archivos de dependencias, material teórico, enunciados de actividades, ejercicios de preparación de exámenes, pruebas de evaluación y baterías de pruebas unitarias mediante `pytest`.
 
 ---
 
