@@ -39,7 +39,7 @@ El contenido se encuentra dividido en unidades didácticas, siguiendo la estruct
 | 01 | Introducción al uso de Python y su entorno | ✅ Completado |
 | 02 | Estructuras básicas, operaciones matemáticas y colecciones | ✅ Completado |
 | 03 | Funciones, excepciones y programación orientada a objetos | ✅ Completado |
-| 04 | Testing y pruebas unitarias | 🟡 En progreso |
+| 04 | Testing y pruebas unitarias | ✅ Completado |
 
 **Leyenda:** ✅ Completado | 🟡 En progreso | ⬜ Pendiente | 📄 Material
 
@@ -491,7 +491,7 @@ El examen se encuentra en el archivo `Clases/examen_clases_mabf/practica32.py`.
 
 ---
 
-### Unidad 4: Testing y pruebas unitarias 🟡
+### Unidad 4: Testing y pruebas unitarias ✅
 
 Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a comprobar el correcto funcionamiento de funciones, clases y métodos, detectar errores y verificar el comportamiento del código ante diferentes situaciones.
 
@@ -502,12 +502,13 @@ Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a 
 | Jarra | 22 | 8 | 6 | ✅ |
 | convertir_acciones | 14 | 2 | 2 | ✅ |
 | CuentaBancaria | 18 | 8 | 6 | ✅ |
-| Tarjeta y TarjetaCredito | 20 | 7 | 6 | 🟡 |
-| **Total** | **74** | **25** | **20** | **🟡** |
+| Tarjeta — Repaso de examen | 20 | 7 | 6 | ✅ |
+| Examen de pytest — TrianguloRectangulo | 21 | 8 | 6 | ✅ Realizado |
+| **Total** | **95** | **33** | **26** | **✅** |
 
-El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados, sin incluir los ejemplos introductorios de `pytest`.
+El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados y del examen de pruebas unitarias, sin incluir los ejemplos introductorios de `pytest`.
 
-La unidad permanece en progreso hasta completar todos los contenidos previstos.
+La unidad se encuentra completada, incluyendo los ejercicios prácticos, las prácticas de preparación de examen y la actividad de evaluación.
 
 #### Ejemplos de pruebas unitarias ✅
 
@@ -904,18 +905,20 @@ Las pruebas se ejecutan mediante:
 python -m pytest
 ```
 
-#### Ejercicio 4: Pruebas unitarias de Tarjeta y TarjetaCredito 🟡
+#### Ejercicio 4: Pruebas unitarias de Tarjeta — Repaso de examen ✅
 
-Reutilización de las clases `Tarjeta` y `TarjetaCredito`, desarrolladas originalmente durante la Unidad 3, para preparar una nueva batería de pruebas unitarias orientada a reforzar los conceptos de herencia, validación de tipos, gestión de excepciones y parametrización, como preparación para el examen de testing.
+Reutilización de las clases `Tarjeta` y `TarjetaCredito`, desarrolladas originalmente durante la Unidad 3, para preparar una batería de pruebas unitarias orientada a reforzar los conceptos de herencia, validación de tipos, gestión de excepciones y parametrización.
 
 La implementación permite gestionar el titular y saldo de tarjetas, realizar pagos e ingresos, posponer pagos mediante crédito y liquidar deudas acumuladas.
+
+La batería de pruebas se centra en la clase `Tarjeta` como ejercicio de preparación para el examen de testing.
 
 ##### Archivos del ejercicio
 
 | Archivo | Contenido | Estado |
 |:---|:---|:---:|
 | `Tarjeta.py` | Implementación actualizada de Tarjeta y TarjetaCredito | ✅ |
-| `tarjeta_test.py` | Batería de pruebas unitarias parametrizadas e independientes de Tarjeta | 🟡 |
+| `tarjeta_test.py` | Batería de pruebas unitarias parametrizadas e independientes de Tarjeta | ✅ |
 
 ##### Validaciones implementadas
 
@@ -953,10 +956,9 @@ La implementación permite gestionar el titular y saldo de tarjetas, realizar pa
 | Actualización de validaciones de TarjetaCredito | ✅ |
 | Gestión de excepciones `TypeError` y `ValueError` | ✅ |
 | Implementación de pruebas unitarias de Tarjeta | ✅ |
-| Implementación de pruebas unitarias de TarjetaCredito | ⬜ |
 | Parametrización de casos felices, casos límite y excepciones de Tarjeta | ✅ |
 | Comprobación de los casos de prueba de Tarjeta | ✅ |
-| Ejecución y comprobación de las pruebas de TarjetaCredito | ⬜ |
+| Finalización del ejercicio de repaso | ✅ |
 
 ##### Pruebas implementadas de Tarjeta
 
@@ -1025,7 +1027,125 @@ Las pruebas se ejecutan mediante:
 python -m pytest
 ```
 
-La batería de pruebas de `Tarjeta` está implementada. Las pruebas correspondientes a `TarjetaCredito` permanecen pendientes. No se utilizan fixtures en este ejercicio de repaso, ya que no forman parte del examen.
+El ejercicio de preparación de examen se encuentra finalizado. El repaso se ha centrado en la clase `Tarjeta`, sin desarrollar pruebas específicas para `TarjetaCredito` ni utilizar fixtures, ya que estas últimas no forman parte del examen.
+
+#### Examen de pruebas unitarias — Práctica 3.1 ✅
+
+Ejercicio realizado durante la evaluación de los contenidos de testing y pruebas unitarias mediante `pytest`.
+
+El examen consiste en implementar desde cero la clase `TrianguloRectangulo` y desarrollar una batería de pruebas unitarias para comprobar el funcionamiento de su constructor, sus métodos y las excepciones asociadas.
+
+##### Archivos del examen
+
+| Archivo | Contenido | Estado |
+|:---|:---|:---:|
+| `TrianguloRectangulo.py` | Implementación de la clase y sus métodos | ✅ |
+| `triangulo_rectangulo_test.py` | Batería de pruebas unitarias parametrizadas e independientes | ✅ |
+
+##### Métodos implementados
+
+| Método | Funcionalidad | Estado |
+|:---|:---|:---:|
+| `__init__()` | Inicialización y validación de los catetos | ✅ |
+| `calcular_hipotenusa()` | Cálculo de la hipotenusa mediante el teorema de Pitágoras | ✅ |
+| `calcular_area()` | Cálculo del área del triángulo | ✅ |
+| `calcular_perimetro()` | Cálculo del perímetro del triángulo | ✅ |
+| `es_isosceles()` | Comprobación de la igualdad de los catetos | ✅ |
+
+##### Validaciones implementadas
+
+- Validación de ambos catetos mediante el tipo `float`.
+- Inicialización de los catetos por defecto a `1.0`.
+- Lanzamiento de `TypeError` ante tipos de datos incorrectos.
+- Lanzamiento de `ValueError` ante catetos iguales o inferiores a cero.
+- Identificación del cateto incorrecto mediante mensajes de excepción específicos.
+- Redondeo de los resultados matemáticos a dos decimales.
+
+##### Casos de prueba implementados
+
+**Total de casos de prueba implementados: 21.**
+
+| Elemento | Casos válidos y límite | Excepciones | Total |
+|:---|:---:|:---:|:---:|
+| `__init__()` | 5 | 4 | 9 |
+| `calcular_hipotenusa()` | 3 | 0 | 3 |
+| `calcular_area()` | 3 | 0 | 3 |
+| Cálculo del perímetro | 3 | 0 | 3 |
+| `es_isosceles()` | 3 | 0 | 3 |
+| **Total** | **17** | **4** | **21** |
+
+##### Detalle de los casos de prueba
+
+| Nº | Caso de prueba | Tipo |
+|:---:|:---|:---|
+| 01 | Cateto A de tipo incorrecto | Error |
+| 02 | Cateto B de tipo incorrecto | Error |
+| 03 | Cateto A negativo | Error |
+| 04 | Cateto B negativo | Error |
+| 05 | Inicialización con catetos iguales | Caso feliz |
+| 06 | Inicialización con catetos positivos próximos a cero | Caso cercano al límite |
+| 07 | Inicialización con catetos diferentes | Caso feliz |
+| 08 | Inicialización con ambos catetos por defecto | Caso feliz |
+| 09 | Inicialización con el segundo cateto por defecto | Caso feliz |
+| 10 | Cálculo de la hipotenusa con catetos iguales | Caso feliz |
+| 11 | Cálculo de la hipotenusa con catetos próximos a cero | Caso cercano al límite |
+| 12 | Cálculo de la hipotenusa con catetos diferentes | Caso feliz |
+| 13 | Cálculo del área con catetos iguales | Caso feliz |
+| 14 | Cálculo del área con catetos próximos a cero | Caso cercano al límite |
+| 15 | Cálculo del área con catetos diferentes | Caso feliz |
+| 16 | Cálculo del perímetro con catetos iguales | Caso feliz |
+| 17 | Cálculo del perímetro con catetos próximos a cero | Caso cercano al límite |
+| 18 | Cálculo del perímetro con catetos diferentes | Caso feliz |
+| 19 | Comprobación de un triángulo isósceles | Caso feliz |
+| 20 | Comprobación de un triángulo isósceles con catetos próximos a cero | Caso cercano al límite |
+| 21 | Comprobación de un triángulo no isósceles | Caso feliz |
+
+##### Parametrización de las pruebas
+
+| Función de prueba | Casos evaluados | Parametrizada |
+|:---|:---:|:---:|
+| `test_constructor_errores()` | 4 | Sí |
+| `test_constructor_validos()` | 3 | Sí |
+| `test_constructor_catetos_por_defecto()` | 1 | No |
+| `test_constructor_cateto_b_por_defecto()` | 1 | No |
+| `test_hipotenusa_validos()` | 3 | Sí |
+| `test_area_validos()` | 3 | Sí |
+| `test_perimetro_validos()` | 3 | Sí |
+| `test_es_isosceles_validos()` | 3 | Sí |
+| **Total** | **21** | **6 de 8** |
+
+La batería se encuentra organizada en ocho funciones de prueba, de las cuales seis utilizan el decorador `@pytest.mark.parametrize` y dos comprueban de manera independiente los parámetros por defecto del constructor.
+
+##### Conceptos evaluados
+
+- Desarrollo completo de una clase mediante programación orientada a objetos.
+- Constructores con parámetros opcionales y valores por defecto.
+- Validación explícita de tipos mediante `isinstance()`.
+- Gestión de excepciones `TypeError` y `ValueError`.
+- Aplicación del teorema de Pitágoras.
+- Utilización de `math.sqrt()` para calcular raíces cuadradas.
+- Cálculo de áreas y perímetros.
+- Reutilización de métodos de instancia.
+- Redondeo de resultados mediante `round()`.
+- Comprobación de resultados numéricos y booleanos.
+- Parametrización de casos felices, casos límite y excepciones.
+- Comprobación de excepciones y mensajes mediante `pytest.raises()` y `match`.
+- Combinación de condiciones mediante el operador lógico `and`.
+- Desarrollo autónomo de código funcional y pruebas unitarias.
+
+##### Observaciones posteriores al examen
+
+La prueba del perímetro comprueba el resultado de la suma de los catetos y la hipotenusa, aunque no invoca directamente el método `calcular_perimetro()`.
+
+Se conserva la implementación original realizada durante el examen.
+
+Los archivos se encuentran en la carpeta `Unidad 4/examen_pytest_mabf/`.
+
+Las pruebas se ejecutan mediante:
+
+```bash
+python -m pytest
+```
 
 ---
 
@@ -1132,7 +1252,7 @@ La batería de pruebas de `Tarjeta` está implementada. Las pruebas correspondie
 - Separación de clases y programas principales en archivos independientes.
 - Control de ejecución mediante `if __name__ == "__main__":`.
 
-### Python — Testing y pruebas unitarias 🟡
+### Python — Testing y pruebas unitarias ✅
 
 - Fundamentos de las pruebas unitarias.
 - Utilización del framework `pytest`.
@@ -1190,6 +1310,12 @@ La batería de pruebas de `Tarjeta` está implementada. Las pruebas correspondie
 - Parametrización de los datos utilizados para construir objetos.
 - Comprobación de operaciones con cantidades iguales a cero y pagos de todo el saldo disponible.
 - Desarrollo autónomo de baterías de pruebas como preparación de exámenes.
+- Desarrollo completo de clases y sus correspondientes baterías de pruebas unitarias.
+- Comprobación de constructores con múltiples parámetros opcionales.
+- Comprobación de cálculos geométricos mediante pruebas parametrizadas.
+- Verificación de resultados booleanos.
+- Diferencia entre comprobar una operación matemática e invocar directamente el método evaluado.
+- Aplicación autónoma de los conocimientos adquiridos durante la evaluación de pruebas unitarias.
 
 ---
 
@@ -1321,6 +1447,9 @@ python-gs/
 │   ├── Quinto Test/
 │   │   ├── Tarjeta.py
 │   │   └── tarjeta_test.py
+│   ├── examen_pytest_mabf/
+│   │   ├── TrianguloRectangulo.py
+│   │   └── triangulo_rectangulo_test.py
 │   └── UD 4.1. Tests unitarios con la librería pytest.pdf
 │
 ├── .gitignore
