@@ -480,7 +480,7 @@ El programa implementa un sistema de gestión de empleados mediante una clase ab
 El programa utiliza personajes de Pokémon para representar tres tipos de empleados y calcular sus respectivos salarios.
 
 | Empleado | Rol | Salario calculado |
-|:---|:---|---:|
+|:---|:---|:---:|
 | Pikachu | Tiempo Completo | 1200 € |
 | Charizard | Tiempo Parcial | 300 € |
 | Bulbasaur | Gerente | 2000 € |
@@ -502,12 +502,10 @@ Introducción a las pruebas unitarias en Python mediante `pytest`, orientadas a 
 | Jarra | 22 | 8 | 6 | ✅ |
 | convertir_acciones | 14 | 2 | 2 | ✅ |
 | CuentaBancaria | 18 | 8 | 6 | ✅ |
-| Tarjeta y TarjetaCredito | 0 | 0 | 0 | 🟡 |
-| **Total** | **54** | **18** | **14** | **🟡** |
+| Tarjeta y TarjetaCredito | 20 | 7 | 6 | 🟡 |
+| **Total** | **74** | **25** | **20** | **🟡** |
 
 El seguimiento contabiliza los casos de prueba de los ejercicios desarrollados, sin incluir los ejemplos introductorios de `pytest`.
-
-Actualmente se han completado tres ejercicios de pruebas unitarias y se encuentra en preparación un cuarto ejercicio sobre las clases `Tarjeta` y `TarjetaCredito`.
 
 La unidad permanece en progreso hasta completar todos los contenidos previstos.
 
@@ -908,7 +906,7 @@ python -m pytest
 
 #### Ejercicio 4: Pruebas unitarias de Tarjeta y TarjetaCredito 🟡
 
-Reutilización de las clases `Tarjeta` y `TarjetaCredito`, desarrolladas originalmente durante la Unidad 3, para preparar una nueva batería de pruebas unitarias orientada a reforzar los conceptos de herencia, validación de tipos, gestión de excepciones, parametrización y fixtures.
+Reutilización de las clases `Tarjeta` y `TarjetaCredito`, desarrolladas originalmente durante la Unidad 3, para preparar una nueva batería de pruebas unitarias orientada a reforzar los conceptos de herencia, validación de tipos, gestión de excepciones y parametrización, como preparación para el examen de testing.
 
 La implementación permite gestionar el titular y saldo de tarjetas, realizar pagos e ingresos, posponer pagos mediante crédito y liquidar deudas acumuladas.
 
@@ -917,7 +915,7 @@ La implementación permite gestionar el titular y saldo de tarjetas, realizar pa
 | Archivo | Contenido | Estado |
 |:---|:---|:---:|
 | `Tarjeta.py` | Implementación actualizada de Tarjeta y TarjetaCredito | ✅ |
-| Batería de pruebas unitarias | Pruebas de constructores y métodos de ambas clases | ⬜ |
+| `tarjeta_test.py` | Batería de pruebas unitarias parametrizadas e independientes de Tarjeta | 🟡 |
 
 ##### Validaciones implementadas
 
@@ -954,15 +952,80 @@ La implementación permite gestionar el titular y saldo de tarjetas, realizar pa
 | Actualización de validaciones de Tarjeta | ✅ |
 | Actualización de validaciones de TarjetaCredito | ✅ |
 | Gestión de excepciones `TypeError` y `ValueError` | ✅ |
-| Implementación de pruebas unitarias de Tarjeta | ⬜ |
+| Implementación de pruebas unitarias de Tarjeta | ✅ |
 | Implementación de pruebas unitarias de TarjetaCredito | ⬜ |
-| Parametrización de casos felices, casos límite y excepciones | ⬜ |
-| Utilización de fixtures | ⬜ |
-| Ejecución y comprobación de las pruebas | ⬜ |
+| Parametrización de casos felices, casos límite y excepciones de Tarjeta | ✅ |
+| Comprobación de los casos de prueba de Tarjeta | ✅ |
+| Ejecución y comprobación de las pruebas de TarjetaCredito | ⬜ |
 
-La implementación de las clases se encuentra en el archivo `Unidad 4/Quinto Test/Tarjeta.py`.
+##### Pruebas implementadas de Tarjeta
 
-La batería de pruebas unitarias queda pendiente de desarrollo como ejercicio de preparación para el examen de testing.
+| Elemento | Casos válidos y límite | Excepciones | Total | Estado |
+|:---|:---:|:---:|:---:|:---:|
+| `__init__()` | 4 | 3 | 7 | ✅ |
+| `pagar()` | 4 | 3 | 7 | ✅ |
+| `recibir_ingreso()` | 4 | 2 | 6 | ✅ |
+| **Total** | **12** | **8** | **20** | **✅** |
+
+##### Casos de prueba implementados
+
+| Nº | Caso de prueba | Tipo | Estado |
+|:---:|:---|:---|:---:|
+| 01 | Inicialización con titular de tipo incorrecto | Error | ✅ |
+| 02 | Inicialización con saldo de tipo incorrecto | Error | ✅ |
+| 03 | Inicialización con saldo negativo | Error | ✅ |
+| 04 | Pago de una cantidad de tipo incorrecto | Error | ✅ |
+| 05 | Pago de una cantidad negativa | Error | ✅ |
+| 06 | Pago de una cantidad superior al saldo | Error | ✅ |
+| 07 | Ingreso de una cantidad de tipo incorrecto | Error | ✅ |
+| 08 | Ingreso de una cantidad negativa | Error | ✅ |
+| 09 | Inicialización con saldo positivo | Caso feliz | ✅ |
+| 10 | Inicialización con saldo igual a cero | Caso límite | ✅ |
+| 11 | Inicialización con saldo elevado | Caso feliz | ✅ |
+| 12 | Inicialización con saldo por defecto | Caso feliz | ✅ |
+| 13 | Pago de todo el saldo disponible | Caso límite | ✅ |
+| 14 | Pago de una cantidad igual a cero con saldo cero | Caso límite | ✅ |
+| 15 | Pago de una cantidad igual a cero con saldo positivo | Caso límite | ✅ |
+| 16 | Pago de una cantidad inferior al saldo disponible | Caso feliz | ✅ |
+| 17 | Ingreso de una cantidad igual al saldo disponible | Caso feliz | ✅ |
+| 18 | Ingreso de una cantidad igual a cero con saldo cero | Caso límite | ✅ |
+| 19 | Ingreso de una cantidad igual a cero con saldo positivo | Caso límite | ✅ |
+| 20 | Ingreso de una cantidad positiva | Caso feliz | ✅ |
+
+##### Parametrización de las pruebas
+
+| Función de prueba | Casos evaluados | Parametrizada | Estado |
+|:---|:---:|:---:|:---:|
+| `test_constructor_tarjeta_errores()` | 3 | Sí | ✅ |
+| `test_tarjeta_pagar_errores()` | 3 | Sí | ✅ |
+| `test_tarjeta_recibir_ingreso_errores()` | 2 | Sí | ✅ |
+| `tests_constructor_tarjeta_validos()` | 3 | Sí | ✅ |
+| `test_constructor_saldo_por_defecto()` | 1 | No | ✅ |
+| `tests_funcion_pagar_tarjeta_validos()` | 4 | Sí | ✅ |
+| `tests_funcion_recibir_ingreso_validos()` | 4 | Sí | ✅ |
+| **Total** | **20** | **6 de 7** | **✅** |
+
+La batería de pruebas de `Tarjeta` se encuentra organizada en siete funciones de prueba, de las cuales seis utilizan el decorador `@pytest.mark.parametrize` y una comprueba de manera independiente la inicialización del saldo por defecto.
+
+**Conceptos trabajados:**
+
+- Parametrización de casos felices, casos límite y excepciones.
+- Comprobación de tipos y mensajes de excepción mediante `pytest.raises()` y `match`.
+- Creación de objetos mediante datos proporcionados como parámetros.
+- Comprobación de parámetros opcionales y valores por defecto.
+- Validación de operaciones de pago e ingreso.
+- Comprobación del estado de los objetos mediante `assert`.
+- Desarrollo autónomo de baterías de pruebas como preparación del examen.
+
+Los archivos se encuentran en la carpeta `Unidad 4/Quinto Test/`.
+
+Las pruebas se ejecutan mediante:
+
+```bash
+python -m pytest
+```
+
+La batería de pruebas de `Tarjeta` está implementada. Las pruebas correspondientes a `TarjetaCredito` permanecen pendientes. No se utilizan fixtures en este ejercicio de repaso, ya que no forman parte del examen.
 
 ---
 
@@ -1123,6 +1186,10 @@ La batería de pruebas unitarias queda pendiente de desarrollo como ejercicio de
 - Centralización de la preparación de objetos mediante fixtures.
 - Simplificación de las comprobaciones según el comportamiento evaluado.
 - Preparación de clases con herencia para el desarrollo de pruebas unitarias.
+- Comprobación de operaciones de pago e ingreso en tarjetas.
+- Parametrización de los datos utilizados para construir objetos.
+- Comprobación de operaciones con cantidades iguales a cero y pagos de todo el saldo disponible.
+- Desarrollo autónomo de baterías de pruebas como preparación de exámenes.
 
 ---
 
@@ -1252,7 +1319,8 @@ python-gs/
 │   │   ├── CuentaBancaria.py
 │   │   └── cuenta_bancaria_test.py
 │   ├── Quinto Test/
-│   │   └── Tarjeta.py
+│   │   ├── Tarjeta.py
+│   │   └── tarjeta_test.py
 │   └── UD 4.1. Tests unitarios con la librería pytest.pdf
 │
 ├── .gitignore
